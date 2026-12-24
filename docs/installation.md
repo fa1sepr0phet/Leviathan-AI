@@ -4,7 +4,7 @@
 |---|---|
 | Ubuntu 26.04.1 LTS amd64, systemd user session, CPU | Clean Ubuntu KVM guest validation. The baseline guest used 8 vCPUs and 16 GiB RAM. |
 | Ubuntu 26.04 amd64, NVIDIA CUDA | Optional build path. The private predecessor ran hybrid inference on an RTX 3060 12 GB. Independent GPU installation and placement validation of this release are pending. |
-| Other Ubuntu releases, other distributions, ARM, macOS, Windows/WSL, AMD GPU and multi-GPU | Outside the tested beta matrix. The installer rejects unsupported OS/architecture combinations. |
+| Other Ubuntu releases, other distributions, ARM, macOS, Windows/WSL, AMD GPU and multi-GPU | Outside the tested alpha matrix. The installer rejects unsupported OS/architecture combinations. |
 
 Use a native Linux filesystem with owner permissions and short Unix socket paths. Use a normal account with an active `systemctl --user`, signed Ubuntu package sources, TLS trust, Bubblewrap user namespaces and cgroup resource controllers. For rootless Podman the account needs subordinate UID/GID ranges and a working rootless storage backend. Keep Ubuntu's standard AppArmor confinement. Run the following before installing:
 
@@ -22,16 +22,18 @@ The default generation settings use up to four available CPU threads. A small mo
 
 ## Select features and models
 
-Use the same component list with dependency installation and configuration. Core and workspace provide the smallest interactive development installation. Research requires Podman; Library uses a private PostgreSQL cluster and a local embedding model. Render selects research. Analysis selects workspace. A full CPU example:
+Use the same component list with dependency installation and configuration. Core and workspace provide the smallest interactive development installation. Research requires Podman; Library uses a private PostgreSQL cluster and a local embedding model. Render selects research. Analysis selects workspace. For the CPU configuration exercised on the security candidate:
 
 ```sh
-parts=core,workspace,research,library,render,analysis
+parts=core,workspace,library
 ./install-dependencies --components "$parts"
 ./configure --email owner@example.test --components "$parts" --models small --context 4096
 ./install --dry-run
 ./install
 ./verify
 ```
+
+If you omit `--email`, configuration prompts for the owner’s sign-in email. Installation creates the initial administrator and stores the generated password in the owner-only file `config/owner-initial-password` under the prefix. Read it privately, sign in at `http://127.0.0.1:3000` with the configured email and change the password through WebUI. A restored installation uses the saved account and its current password.
 
 The default prefix is `~/leviathan-ai`. Supply `--prefix "$HOME/ai"` during configuration if necessary. Configuration is recorded under `${XDG_CONFIG_HOME:-$HOME/.config}/leviathan-ai/`. Choose the prefix, components and model set before installation. Use a designated account or fresh guest for a different configuration. The installer rejects foreign destinations and service-name collisions.
 
@@ -44,6 +46,31 @@ The default prefix is `~/leviathan-ai`. Supply `--prefix "$HOME/ai"` during conf
 | minilm | all-MiniLM-L6-v2 F16 | Selected automatically with Library, separate CPU embedding process. |
 
 Use `--models moe,coder-moe` to select both general and coding models. The first selected profile is the boot default for the new installation. Use `--register coder-moe=/absolute/path/to/verified.gguf` to reference existing compatible weights read-only. Registration checks the pinned size and hash. The installer checks GGUF magic and the backend rechecks the selected weight on load. A registered file must stay at the configured path. The manifest lists model providers, immutable revisions and license information. The q4 and small selections both serve the CPU role; choose one. Selecting only small does not download the large models.
+
+## Hardware planning
+
+These are starting configurations. Only the CPU rows have independent portable-install measurements. Check Linux `MemAvailable`, free disk and, for CUDA, **free** VRAM before installation and model loading.
+
+| Mode | Recommended starting point | Settings and limits |
+|---|---|---|
+| CPU-only, small generator | 6 vCPUs and 12 GiB RAM for Core + Workspace; 8 vCPUs and 16 GiB RAM for Library or more components | Select `small`, use the default thread count and 4,096 configured tokens. The small `cpu` profile caps context at 2,048. Start with 12 GiB free disk; allow 20 GiB for optional tools and cache. Allow extra space for user data. |
+| NVIDIA, predominantly GPU-resident | Experimental planning target: one CUDA-capable GPU with 24 GiB VRAM or more and 32 GiB system RAM or more for **one** 18.6 GB MoE model at short context | Select `cuda` and `moe` or `coder-moe`. Start at 4,096 tokens. `--gpu-layers 99 --cpu-moe 0` requests maximal layer offload. Actual residency and fit must be measured on the target. Allow at least 1,024 MiB free VRAM after load, plus room for desktop use. |
+| Hybrid CPU/GPU | The predecessor used a 12 GB RTX 3060, 16 physical CPU cores and 128 GB RAM. This is a reference configuration. The portable hybrid path awaits physical acceptance. | Select `cuda` and a MoE model. A starting configuration for Developer is `--gpu-layers 99 --cpu-moe 30 --context 4096 --reserve 1024`. CPU experts consume host RAM and memory bandwidth. The original template requires at least 11,264 MiB **free** VRAM at startup with this reserve. |
+
+For either 30B selection, add its exact weight size from the table above to the base installation allowance. For example, budget at least 40 GiB free disk for a full optional installation and one large model, then add backups and project growth. The application checks available RAM against the selected weight size and context-dependent headroom. Batch size, KV cache, display use and other processes affect actual fit. A card passing the initial admission check can still fail to load the selected configuration.
+
+A hybrid example for a new, independent installation:
+
+```bash
+parts=core,workspace,cuda
+./install-dependencies --components "$parts"
+./configure --components "$parts" --models coder-moe --threads 8 \
+  --context 4096 --gpu-layers 99 --cpu-moe 30 --reserve 1024
+./install
+./verify
+```
+
+To add public research select `research`. For bounded JavaScript rendering, explicitly include `render`. It pulls in Research and Workspace. Render downloads only the hash-pinned Firefox archive for browser execution. Analysis adds the REA and decompiler toolchain. Choose all desired components during initial configuration. [Browser provenance and independent verification](renderer.md)
 
 ## GPU prerequisites
 

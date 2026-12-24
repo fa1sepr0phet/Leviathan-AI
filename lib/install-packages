@@ -4,7 +4,7 @@ mode=install
 components=core,workspace
 while (($#)); do
  case "$1" in
- --help|-h) echo 'Usage: ./install-dependencies [--check | --dry-run] [--components core,workspace,research,library,cuda,analysis]'; exit 0;;
+ --help|-h) echo 'Usage: ./install-dependencies [--check | --dry-run] [--components core,workspace,research,library,cuda,analysis,render]'; exit 0;;
  --check) mode=check;; --dry-run) mode=plan;; --components) shift; components=${1:?missing component list};; *) echo "Unknown option: $1" >&2; exit 2;; esac
  shift
 done
@@ -12,6 +12,10 @@ done
 source /etc/os-release
 [[ $ID == ubuntu && $VERSION_ID == 26.04 && $(uname -m) == x86_64 ]] || { echo 'Requires Ubuntu 26.04 amd64' >&2; exit 2; }
 packages=(bubblewrap socat git ca-certificates curl cmake ninja-build build-essential pkg-config libssl-dev libgomp1 patch xz-utils)
+if [[ ,$components, == *,render,* && ,$components, != *,research,* ]]; then components+=,research; fi
+if [[ ,$components, == *,research,* || ,$components, == *,analysis,* ]]; then
+ [[ ,$components, == *,workspace,* ]] || components+=,workspace
+fi
 IFS=, read -ra parts <<<"$components"
 for component in "${parts[@]}"; do
  case "$component" in

@@ -1,4 +1,21 @@
-# Private beta validation, 24 December 2026
+# Release validation
+
+## v0.1.0-alpha
+
+The alpha was installed under a fresh application prefix in a disposable Ubuntu 26.04.1 amd64 KVM guest with 8 vCPUs and 16 GiB RAM. The guest reused its verified CPU build cache, previously acquired model and system dependencies. The earlier clean-OS and interruption checks are recorded separately below.
+
+| Check | Alpha result |
+|---|---|
+| Source regression | 27 release tests and two example tests passed. The renderer tests covered the pinned digest and size, retry, changed files, an escaping archive path and a symlink entry. |
+| Runtime and user interface | All 12 selected services ran. A browser signed in as the fresh owner. Authenticated CPU inference switched between `daily` and `cpu`. The offline renderer executed JavaScript. The egress guard rejected loopback. |
+| Workspace and Library | Two synthetic sandbox tests passed. Ghidra 12.2 returned decompilation evidence for the fixture binary. The Developer collection belonged to the signed-in owner. |
+| Installed integrity | Verification checked 23,689 runtime files or links and 28 Phase 10 entries after the smoke test. A separate browser automation client used a private copy of the browser cache. |
+| Encrypted recovery | The cold Restic snapshot covered 59,390 files (3.085 GiB), including an externally registered model. Full repository data verification and a staged, verified restore passed. The restored installation matched saved owner, preset, file and collection IDs, sampled credential bytes and workspace source. It passed authenticated inference. |
+| Restored boot | After a real guest reboot with user lingering enabled, all 12 units were running. The release verifier checked model and service integrity and completed authenticated inference with no manual service starts. |
+
+The recovery used a synthetic account and same-layout storage in the guest. Physical disk replacement, cross-version database migration, NVIDIA CUDA and hybrid placement were outside this run. The tests do not measure autonomous coding accuracy.
+
+## Earlier private beta, 24 December 2026
 
 The installation target demonstrated here is Ubuntu 26.04.1 amd64 with CPU inference. The KVM guests booted from a Canonical image verified against its signed SHA-256 list. They acquired their dependencies and generator from upstream. Each installation created a fresh local account in WebUI. Production disks, application databases and authentication files were outside the guests.
 

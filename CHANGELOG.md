@@ -1,5 +1,12 @@
 # Changelog
 
-## 0.1.0-beta.1
+## v0.1.0-alpha
 
-First portable candidate based on the accepted evidence-driven lifecycle. Added per-account installation, CPU discovery, optional CUDA and engineering components, hashed model registration, local collection seeding, fresh WebUI ownership and separate release integrity checks. Workspace authorization, execution receipts and offline job isolation derive from the existing platform.
+First source distribution prepared for independent installation on Ubuntu 26.04 amd64. Based on security candidate `f585178b54a2843d3738de239a8c89a63394c067`.
+
+- Install only the verified manifest payload. Initialize the owner through the private, service-identified WebUI socket.
+- Pin the optional Firefox archive to a reviewed SHA-256 and verify its extracted tree against independent Nixpkgs provenance. Renderer installation stays opt-in.
+- Document CPU acceptance, experimental GPU placements, preset-to-profile mapping, and cold backup and restore. Local inference, research, private knowledge and sandboxed workspace services remain independently selectable.
+- Include full-history secret scanning in CI and regression tests for credential delivery, integrity checks and renderer installation.
+
+Earlier internal candidates used a beta development version string. Existing checkouts and Git tags retain their original identities. For this alpha, use a fresh installation or a documented compatible update.

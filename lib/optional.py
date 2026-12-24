@@ -139,15 +139,8 @@ def setup(p, c, ui, managed):
             "-r",
             ROOT / "manifests/render.lock",
         )
-        run(
-            env / "bin/python",
-            "-m",
-            "playwright",
-            "install",
-            "firefox",
-            env=dict(
-                os.environ,
-                PLAYWRIGHT_BROWSERS_PATH=str(browsers),
-                PLAYWRIGHT_HOST_PLATFORM_OVERRIDE="ubuntu24.04-x64",
-            ),
-        )
+        from browser_archive import install_browser
+
+        pin = json.loads((ROOT / "manifests/renderer.json").read_bytes())
+        archive = get(pin["url"], pin["sha256"], CACHE / ("firefox-" + pin["revision"] + "-linux-x64.zip"))
+        install_browser(archive, browsers, pin)

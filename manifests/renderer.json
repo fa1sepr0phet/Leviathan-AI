@@ -1,0 +1,10 @@
+{
+  "playwright": "1.60.0",
+  "firefox": "150.0.2",
+  "revision": "1522",
+  "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1522/firefox-ubuntu-24.04.zip",
+  "bytes": 109398696,
+  "sha256": "b2ccc5cfe3131cab3efeda4b8164cc2c37f7d8458ea60d49eaf5d99aae038b12",
+  "tree_sri": "sha256-DXUCNHLzN8rdq/I7JRAHbSPtgK8pJy3sKNEx4xsbd0E=",
+  "tree_source": "https://github.com/NixOS/nixpkgs/blob/33f539df43ae63a09cb69baec738fb43f073e5b4/pkgs/development/web/playwright/firefox.nix"
+}

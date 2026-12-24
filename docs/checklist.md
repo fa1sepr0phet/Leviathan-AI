@@ -5,7 +5,7 @@
 - [ ] Review clean Ubuntu CPU results, scope of optional probes and outstanding CUDA validation.
 - [ ] Confirm Open WebUI identity, branding, credits and third-party notices remain intact.
 - [ ] Review package, model, image and license manifests before proposing any binary mirror.
-- [ ] Agree on support and confidential reporting with the individual beta tester.
-- [ ] Approve the exact commit and transfer method before creating a GitHub remote, pushing or publishing.
+- [ ] Agree on support and confidential reporting with the alpha tester.
+- [ ] Approve the exact commit and transfer method before pushing the alpha tag or publishing.
 
-A beta tester can clone an approved local bundle, run the four README commands, sign in using the fresh local owner account, and run the synthetic fee example. Return only sanitized reproducible observations. Keep production histories, user data and logs on their originating machine.
+An alpha tester can clone an approved local bundle, run the four README commands, sign in using the fresh local owner account, and run the synthetic fee example. Return only sanitized reproducible observations. Keep production histories, user data and logs on their originating machine.
