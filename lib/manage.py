@@ -268,6 +268,47 @@ def verify_files(p):
     return m
 
 
+def install_runtime(build, dest, files):
+    """Publish one complete library tree and verify an existing tree before reuse."""
+    for name, expected in files.items():
+        original = build / "bin" / name
+        require(
+            Path(name).name == name
+            and original.resolve().parent == (build / "bin").resolve(),
+            "Invalid library path",
+        )
+        require(sha(original) == expected, "Build output changed")
+    if dest.exists():
+        require(
+            not dest.is_symlink() and read(dest / "sha256.json") == files,
+            "Existing runtime receipt differs",
+        )
+        require(
+            {p.name for p in dest.iterdir()} == set(files) | {"sha256.json"},
+            "Unexpected runtime files",
+        )
+        for name, expected in files.items():
+            original, installed = build / "bin" / name, dest / name
+            require(
+                original.is_symlink() == installed.is_symlink()
+                and (
+                    not installed.is_symlink()
+                    or original.readlink() == installed.readlink()
+                )
+                and installed.resolve().parent == dest.resolve()
+                and sha(installed) == expected,
+                "Existing runtime differs: " + name,
+            )
+        return
+    with tempfile.TemporaryDirectory(dir=dest.parent) as scratch:
+        stage = Path(scratch) / "runtime"
+        stage.mkdir()
+        for name in files:
+            shutil.copy2(build / "bin" / name, stage / name, follow_symlinks=False)
+        save(stage / "sha256.json", files)
+        stage.rename(dest)
+
+
 def prepare(p, c, units):
     runtime = p / "runtime"
     d = p / "phase10"
@@ -363,12 +404,7 @@ def prepare(p, c, units):
         build = CACHE / ("build-" + backend)
         files = read(build / "receipt.json")
         dest = runtime / ("llama-fc35562-" + backend)
-        dest.mkdir(exist_ok=True)
-        for k, v in files.items():
-            f = build / "bin" / k
-            require(sha(f) == v, "Build output changed")
-            shutil.copy2(f, dest / k, follow_symlinks=False)
-        save(dest / "sha256.json", files)
+        install_runtime(build, dest, files)
         managed.append(dest / "sha256.json")
         env = dict(os.environ, LD_LIBRARY_PATH=str(dest))
         libs = subprocess.check_output(
@@ -398,6 +434,7 @@ def prepare(p, c, units):
         "--disable-pip-version-check",
         "--no-deps",
         "--no-index",
+        "--force-reinstall",
         "--require-hashes",
         "--find-links",
         CACHE / "wheels",

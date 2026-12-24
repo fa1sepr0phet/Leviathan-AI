@@ -85,3 +85,21 @@ class ReleaseSafety(unittest.TestCase):
         self.assertEqual(engineering_roots.validate("shared/fees"), "shared/fees")
         with self.assertRaises(ToolError):
             engineering_roots.validate("../outside")
+
+    def test_runtime_retry_and_symlink_integrity(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            build = root / "build"
+            source = build / "bin"
+            source.mkdir(parents=True)
+            (source / "lib.so.1").write_bytes(b"fixture")
+            (source / "lib.so").symlink_to("lib.so.1")
+            dest = root / "runtime"
+            hashes = {f.name: manage.sha(f) for f in source.iterdir()}
+            manage.install_runtime(build, dest, hashes)
+            manage.install_runtime(build, dest, hashes)
+            self.assertTrue((dest / "lib.so").is_symlink())
+            (dest / "lib.so").unlink()
+            (dest / "lib.so").symlink_to(source / "lib.so.1")
+            with self.assertRaisesRegex(ValueError, "Existing runtime differs"):
+                manage.install_runtime(build, dest, hashes)
