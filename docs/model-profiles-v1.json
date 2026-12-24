@@ -1,0 +1,76 @@
+{
+  "moe": {
+    "weight_sha256": "0d003f6662faee786ed5da3e31b29c978de5ae5d275c8794c606a7f3c01aa8f5",
+    "weight_bytes": 18556685824,
+    "profile_templates": [
+      "unleashed",
+      "unleashed-fast"
+    ],
+    "configured_context": "selected context, default 4096",
+    "architecture_required": "Ubuntu amd64",
+    "placement": "CPU fallback or selected CUDA profile. Layer placement and expert placement supplied by configure.",
+    "runtime_reference": "fc35562ba46fbbf8e30cac85edbb39642c37d248",
+    "host_admission_mib": "floor(weight_bytes/1048576) + max(2048, floor(selected_context/4)); deployment admission estimate"
+  },
+  "coder-moe": {
+    "weight_sha256": "fadc3e5f8d42bf7e894a785b05082e47daee4df26680389817e2093056f088ad",
+    "weight_bytes": 18556689568,
+    "profile_templates": [
+      "developer"
+    ],
+    "configured_context": "selected context, default 4096",
+    "architecture_required": "Ubuntu amd64",
+    "placement": "CPU fallback or selected CUDA profile. Layer placement and expert placement supplied by configure.",
+    "runtime_reference": "fc35562ba46fbbf8e30cac85edbb39642c37d248",
+    "host_admission_mib": "floor(weight_bytes/1048576) + max(2048, floor(selected_context/4)); deployment admission estimate"
+  },
+  "small": {
+    "weight_sha256": "6eb923e7d26e9cea28811e1a8e852009b21242fb157b26149d3b188f3a8c8653",
+    "weight_bytes": 397808192,
+    "profile_templates": [
+      "cpu",
+      "daily"
+    ],
+    "configured_context": "CPU capped at 2048, daily uses selected context",
+    "architecture_required": "Ubuntu amd64",
+    "placement": "CPU",
+    "runtime_reference": "fc35562ba46fbbf8e30cac85edbb39642c37d248",
+    "host_admission_mib": "floor(weight_bytes/1048576) + max(2048, floor(selected_context/4)); deployment admission estimate"
+  },
+  "minilm": {
+    "weight_sha256": "797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662",
+    "weight_bytes": 45949216,
+    "profile_templates": [],
+    "configured_context": 2048,
+    "architecture_required": "Ubuntu amd64",
+    "placement": "CPU",
+    "runtime_reference": "fc35562ba46fbbf8e30cac85edbb39642c37d248"
+  },
+  "q4": {
+    "weight_sha256": "8919424c05f2a42e69dea7d686be98c36cf53d5bb263b706f3e3e6beaed0535d",
+    "weight_bytes": 4614305120,
+    "profile_templates": [
+      "cpu",
+      "daily",
+      "extended",
+      "turbo"
+    ],
+    "configured_context": "selected context, default 4096",
+    "architecture_required": "Ubuntu amd64",
+    "placement": "CPU fallback or selected CUDA profile. Layer placement and expert placement supplied by configure.",
+    "runtime_reference": "fc35562ba46fbbf8e30cac85edbb39642c37d248",
+    "host_admission_mib": "floor(weight_bytes/1048576) + max(2048, floor(selected_context/4)); deployment admission estimate"
+  },
+  "q8": {
+    "weight_sha256": "1633fc3e60add8eebb2aede44d8ba6a82872c339c673da6dc6efaa6a86ec860a",
+    "weight_bytes": 8709518688,
+    "profile_templates": [
+      "precision"
+    ],
+    "configured_context": "selected context, default 4096",
+    "architecture_required": "Ubuntu amd64",
+    "placement": "CPU fallback or selected CUDA profile. Layer placement and expert placement supplied by configure.",
+    "runtime_reference": "fc35562ba46fbbf8e30cac85edbb39642c37d248",
+    "host_admission_mib": "floor(weight_bytes/1048576) + max(2048, floor(selected_context/4)); deployment admission estimate"
+  }
+}
