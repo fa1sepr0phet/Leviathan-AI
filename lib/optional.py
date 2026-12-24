@@ -41,14 +41,17 @@ def setup(p, c, ui, managed):
         destination.parent.mkdir(exist_ok=True)
         if destination.resolve() != destination:
             raise ValueError("Unsafe embedding destination")
-        with tempfile.NamedTemporaryFile(dir=destination.parent) as staged:
-            with embedding.open("rb") as source:
-                shutil.copyfileobj(source, staged)
-            staged.flush()
-            if sha(staged.name) != m["sha256"]:
-                raise ValueError("Embedding integrity mismatch")
-            shutil.copyfile(staged.name, destination)
-
+        with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as staged:
+            temp = Path(staged.name)
+            try:
+                with embedding.open("rb") as source:
+                    shutil.copyfileobj(source, staged)
+                staged.flush()
+                if sha(temp) != m["sha256"]:
+                    raise ValueError("Embedding integrity mismatch")
+                temp.replace(destination)
+            finally:
+                temp.unlink(missing_ok=True)
         with tempfile.TemporaryDirectory(dir=p) as tmp:
             run(
                 "apt-get",

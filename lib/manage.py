@@ -914,8 +914,12 @@ def main():
             apply(p, c, units, args.dry_run)
 
 
-if __name__ == "__main__":
+def run_cli():
     try:
         main()
     except (ValueError, RuntimeError, OSError, subprocess.CalledProcessError) as e:
         sys.exit(str(e))
+
+
+if __name__ == "__main__":
+    sys.exit("Use the verified release command entry points.")

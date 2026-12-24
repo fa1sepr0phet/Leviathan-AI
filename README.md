@@ -20,7 +20,7 @@ cd Leviathan-AI
 
 `configure` prompts for the local sign-in email. For an unattended configuration supply `--email owner@example.test`. Open the loopback URL, use that email, and retrieve the generated password privately from `~/leviathan-ai/config/owner-initial-password`. Change it in WebUI after sign-in. Each installation has its own owner, router credential and signing key. The installer does not import operator conversations or other private data.
 
-For a beta Git bundle provided by the operator, use `git clone /path/to/Leviathan-AI.bundle Leviathan-AI` before these commands. No public repository address has been assigned. [Detailed setup and hardware matrix](docs/installation.md) · [Validation evidence](docs/validation.md)
+For a beta Git bundle provided by the operator, use `git clone --branch main /path/to/Leviathan-AI.bundle Leviathan-AI` before these commands. No public repository address has been assigned. [Detailed setup and hardware matrix](docs/installation.md) · [Validation evidence](docs/validation.md)
 
 ## Components
 

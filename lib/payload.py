@@ -124,7 +124,10 @@ def main():
         if command == "install-dependencies":
             argv = ["/bin/bash", stage / "lib/install-packages", *args]
         else:
-            argv = ["/usr/bin/python3", "-EsB", stage / "lib/manage.py", command, *args]
+            argv = ["/usr/bin/python3", "-IB", "-c",
+                    "import sys; sys.path.insert(0, sys.argv.pop(1)); "
+                    "from manage import run_cli; run_cli()",
+                    str(stage / "lib"), command, *args]
         return subprocess.run(argv, cwd=Path.cwd()).returncode
 
 

@@ -43,5 +43,5 @@ fi
 if [[ $mode == install ]]; then
  flags=()
  [[ ,$components, == *,cuda,* ]] && flags+=(--cuda)
- exec python3 -B "$(dirname "$0")/dependencies.py" "${flags[@]}"
+ exec /usr/bin/python3 -EsB "$(dirname "$0")/dependencies.py" "${flags[@]}"
 fi
