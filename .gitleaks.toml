@@ -1,0 +1,3 @@
+title = "Leviathan release — upstream default detectors"
+[extend]
+useDefault = true

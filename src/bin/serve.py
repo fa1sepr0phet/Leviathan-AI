@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-import fcntl,signal,socket,sys,time
+import fcntl,signal,socket,stat,sys,time
 from platformlib import *
 from gpu import Device,Memory
 import ctypes
@@ -22,7 +22,18 @@ def free(dev):
     mem=Memory();dev.call('MemoryInfo',ctypes.byref(mem));return mem.free/2**20
 def service():
     # A stopped instance may leave its own socket inode behind.
-    if sock.is_socket():sock.unlink()
+    if base.resolve() != base or base.stat().st_uid != os.getuid() or base.stat().st_mode & 0o077:
+        raise ValueError('Unsafe service socket directory')
+    if os.path.lexists(sock):
+        info=sock.lstat()
+        if not stat.S_ISSOCK(info.st_mode) or info.st_uid!=os.getuid():
+            raise ValueError('Unsafe service socket entry')
+        with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as probe:
+            try:probe.connect(str(sock))
+            except ConnectionRefusedError:pass
+            else:raise ValueError('Service socket is already in use')
+        if sock.lstat().st_ino!=info.st_ino:raise ValueError('Service socket changed')
+        sock.unlink()
     safe_env={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8','HOME':'/tmp','PYTHONDONTWRITEBYTECODE':'1','OMP_DYNAMIC':'FALSE','TZ':'UTC'}
     dev=None
     if kind=='api':
@@ -96,14 +107,14 @@ def service():
 
         proc=run(['/usr/bin/taskset','-c',mask]+ns+['--setenv','LD_LIBRARY_PATH',str(backend),'--setenv','OMP_NUM_THREADS',str(len(generation_cores)),'--setenv','OMP_PLACES',','.join('{%d}'%i for i in generation_cores),'--setenv','OMP_PROC_BIND','close']+argv,safe_env)
     else:
-        v=R/'webui-0.14.0';py=R/'python-3.12.12';env=safe_env|read(P/'config/webui.json')
-        env.update(DATA_DIR=str(P/'conversations'),STATIC_DIR=str(P/'conversations/static'),FRONTEND_BUILD_DIR=str(v/'lib/python3.12/site-packages/open_webui/frontend'),OPENAI_API_KEY=key(),WEBUI_SECRET_KEY=(P/'config/ui-signing.key').read_text().strip())
-        # Use the preconfigured secret for bootstrap retry if DB creation preceded migration.
-        if (P/'config/owner-initial-password').exists():env['WEBUI_ADMIN_PASSWORD']=(P/'config/owner-initial-password').read_text().strip()
+        v=R/'webui-0.14.0';py=R/'python-3.12.12'
+        config=P/'config'
+        inputs=[config/name for name in ('webui.json','api.key','ui-signing.key')]
+        if not (P/'installed.json').exists():inputs.append(config/'owner-initial-password')
         phase10=Path('@ROOT@/phase10/ipc')
         tool_sockets=[phase10/name for name in ('ui','embedding','documents','workspace','vector')]
-        ns=namespace([v,py,R/'ipc/api',P/'bin/web-inner.sh',*tool_sockets],[P/'conversations',P/'knowledge',base])
-        proc=run(ns+[str(P/'bin/web-inner.sh')],env)
+        ns=namespace([v,py,R/'ipc/api',P/'bin/web-inner.sh',P/'bin/web-app.py',*inputs,*tool_sockets],[P/'conversations',P/'knowledge',base])
+        proc=run(ns+[str(P/'bin/web-inner.sh')],safe_env)
         port=3000
     end=time.monotonic()+150
     while not stopping and not sock.is_socket():
@@ -140,7 +151,7 @@ finally:
                 procdir=Path('/proc')/str(pid)
                 name=(procdir/'comm').read_text().strip()
                 cmd=(procdir/'cmdline').read_bytes().split(b'\0')
-                if name=='llama-server' or (name.startswith('python') and b'uvicorn' in cmd):app=pid;break
+                if name=='llama-server' or (name.startswith('python') and os.fsencode(P/'bin/web-app.py') in cmd):app=pid;break
                 todo.extend(map(int,(procdir/'task'/str(pid)/'children').read_text().split()))
             except (OSError,ValueError):continue
         if app:

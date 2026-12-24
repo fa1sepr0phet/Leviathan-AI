@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+mode=install
+components=core,workspace
+while (($#)); do
+ case "$1" in
+ --help|-h) echo 'Usage: ./install-dependencies [--check | --dry-run] [--components core,workspace,research,library,cuda,analysis]'; exit 0;;
+ --check) mode=check;; --dry-run) mode=plan;; --components) shift; components=${1:?missing component list};; *) echo "Unknown option: $1" >&2; exit 2;; esac
+ shift
+done
+[[ $EUID != 0 ]] || { echo "Use your ordinary login account." >&2; exit 2; }
+source /etc/os-release
+[[ $ID == ubuntu && $VERSION_ID == 26.04 && $(uname -m) == x86_64 ]] || { echo 'Requires Ubuntu 26.04 amd64' >&2; exit 2; }
+packages=(bubblewrap socat git ca-certificates curl cmake ninja-build build-essential pkg-config libssl-dev libgomp1 patch xz-utils)
+IFS=, read -ra parts <<<"$components"
+for component in "${parts[@]}"; do
+ case "$component" in
+ core) ;;
+ workspace) packages+=(python3 zenity binutils ripgrep);;
+ research) packages+=(python3-bs4 python3-requests podman uidmap slirp4netns);;
+ library) packages+=(poppler-utils libpq5 libicu78 libldap2 libxslt1.1 liburing2 libxml2-16 libnuma1);;
+ analysis) packages+=(unzip openjdk-25-jdk-headless npm);;
+ render) packages+=(libgtk-3-0t64 libdbus-glib-1-2 libasound2t64 libx11-xcb1 libxtst6 libxcomposite1 libxcursor1 libxdamage1 libxrandr2 libxfixes3 libxi6 libxrender1 libglib2.0-0t64 libnss3 libnspr4 libgbm1 libdrm2);;
+ cuda) command -v nvcc >/dev/null && command -v nvidia-smi >/dev/null || { echo 'Install a compatible NVIDIA driver and CUDA toolkit separately.' >&2; exit 2; };;
+ *) echo "Unknown component: $component" >&2; exit 2;; esac
+done
+missing=()
+for package in "${packages[@]}"; do
+ if [[ $(dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null || true) == installed ]]; then
+  printf 'Installed  %s\n' "$package"
+ else missing+=("$package"); printf 'Missing    %s\n' "$package"; fi
+done
+if ((${#missing[@]})); then
+ case "$mode" in check) exit 1;; plan) printf 'Would install %s\n' "${missing[*]}";; install) sudo apt-get update; sudo apt-get install -y --no-install-recommends "${missing[@]}";; esac
+fi
+cache=${XDG_CACHE_HOME:-"$HOME/.cache"}/leviathan-ai/v1
+if [[ $mode == check ]]; then
+ [[ -x $cache/installer-env/bin/python && -s $cache/build-cpu/receipt.json ]] || { echo 'Pinned Python environment or CPU runtime missing. Run ./install-dependencies.' >&2; exit 1; }
+ if [[ ,$components, == *,cuda,* && ! -s $cache/build-cuda/receipt.json ]]; then echo 'CUDA runtime build missing' >&2; exit 1; fi
+elif [[ $mode == plan ]]; then
+ echo "Would prepare CPython 3.12.12, the pinned WebUI wheel set and a native llama.cpp build under $cache."
+fi
+if [[ $mode == install ]]; then
+ flags=()
+ [[ ,$components, == *,cuda,* ]] && flags+=(--cuda)
+ exec python3 -B "$(dirname "$0")/dependencies.py" "${flags[@]}"
+fi

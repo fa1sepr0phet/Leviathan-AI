@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+command -v gitleaks >/dev/null || { echo 'Install Gitleaks to run the enabled release hook.' >&2; exit 1; }
+exec gitleaks protect --staged --redact --config .gitleaks.toml

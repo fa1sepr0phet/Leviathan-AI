@@ -27,3 +27,17 @@ exports/
 backups/
 dist/
 build/
+workspace/
+datasets/
+*.jsonl
+*.sql
+*.dump
+credentials*.json
+.ssh/
+id_ed25519*
+id_rsa*
+restic-repo*/
+screenshots/
+*.bundle
+*.p12
+*.pfx

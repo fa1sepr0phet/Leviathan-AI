@@ -67,3 +67,7 @@ Port 8080 is the authenticated host-loopback router. WebUI's tool connections us
 ## Review and contributions
 
 Use synthetic projects in issues and tests. Reproduce behavior on an identified commit, run the lightweight tests and include actual evidence. Changes to permissions, egress, artifact publication or lifecycle verification require focused regression tests. Proposed changes to WebUI must preserve its branding and notices. Report sensitive issues privately. [Beta checklist](docs/checklist.md) · [Changelog](CHANGELOG.md) · [Third-party terms](THIRD_PARTY_NOTICES.md) · [Original code license](LICENSE)
+
+### Verifying a distribution
+
+Compare the commit or bundle digest with the publisher's independently communicated value before executing a release script. Run `python3 -IB lib/payload.py --check` to validate payload contents. If verification encounters an unexpected file, use a fresh clone of the reviewed revision. Owner initialization and optional Library seeding use the private, service-identified WebUI socket. An identity mismatch stops installation and leaves the browser binding unchanged. [Security and contributor checks](SECURITY.md)

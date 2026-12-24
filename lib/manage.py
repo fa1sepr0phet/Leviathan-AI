@@ -19,6 +19,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from websocket_client import request as web_request
+from payload import parse
 from dependencies import CACHE, ROOT, get, sha
 
 HOME = Path.home()
@@ -213,8 +215,10 @@ def validate_target(c):
         "Target identity or path changed",
     )
     if p.exists():
+        require(p.stat().st_uid == os.getuid() and not p.stat().st_mode & 0o077,
+                "Unsafe installation directory")
         require(
-            (p / ".installation").is_file()
+            not (p / ".installation").is_symlink() and (p / ".installation").is_file()
             and (p / ".installation").read_text() == c["identity"],
             "Foreign destination",
         )
@@ -309,6 +313,29 @@ def install_runtime(build, dest, files):
         stage.rename(dest)
 
 
+def confined(prefix, path):
+    if not path.is_relative_to(prefix) or path == prefix or path.resolve() != path:
+        raise ValueError("Unsafe installation destination")
+    return path
+
+
+def publish(prefix, path, data, executable=False):
+    """Publish bytes obtained from the verified snapshot, with private install modes."""
+    confined(prefix, path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256(data).hexdigest()
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
+        temp = Path(out.name)
+        try:
+            out.write(data)
+            out.flush()
+            os.fchmod(out.fileno(), 0o700 if executable else 0o600)
+            os.replace(temp, path)
+        finally:
+            temp.unlink(missing_ok=True)
+    require(sha(path) == digest, "Published bytes differ from verified input")
+
+
 def prepare(p, c, units):
     runtime = p / "runtime"
     d = p / "phase10"
@@ -333,7 +360,7 @@ def prepare(p, c, units):
         "runtime/ipc/api",
         "runtime/ipc/web",
     ):
-        (p / part).mkdir(parents=True, exist_ok=True)
+        confined(p, p / part).mkdir(parents=True, exist_ok=True)
     for part in (
         "ui",
         "workspace",
@@ -345,15 +372,15 @@ def prepare(p, c, units):
         "egress",
         "engine",
     ):
-        (d / "ipc" / part).mkdir(parents=True, exist_ok=True)
+        confined(p, d / "ipc" / part).mkdir(parents=True, exist_ok=True)
     managed = []
-    for src in (ROOT / "src").rglob("*"):
+    entries = parse((M / "release.sha256").read_bytes())
+    for src in (ROOT / name for name in entries if name.startswith("src/")):
         if not src.is_file() or src.is_relative_to(ROOT / "src/adapters"):
             continue
         if src.parent.name == "services" and src.name not in units:
             continue
         dst = p / src.relative_to(ROOT / "src")
-        dst.parent.mkdir(parents=True, exist_ok=True)
         text = src.read_text().replace("@ROOT@", str(p))
         if src.parent.name == "services":
             lines = []
@@ -386,8 +413,7 @@ def prepare(p, c, units):
                     line = directive + "=" + " ".join(keep)
                 lines.append(line)
             text = "\n".join(lines) + "\n\n[Install]\nWantedBy=default.target\n"
-        dst.write_text(text)
-        dst.chmod(0o700 if text.startswith("#!") else 0o600)
+        publish(p, dst, text.encode(), text.startswith("#!"))
         managed.append(dst)
     (d / "settings/passwd").write_text(
         f"worker:x:{os.getuid()}:{os.getgid()}:Workspace:/tmp/home:/bin/sh\n"
@@ -424,6 +450,7 @@ def prepare(p, c, units):
             staged.rename(unpacked)
     v = runtime / "webui-0.14.0"
     py = unpacked / "bin/python3"
+    confined(p, v)
     cmd(py, "-m", "venv", v)
     cmd(
         v / "bin/python",
@@ -452,7 +479,7 @@ def prepare(p, c, units):
         for f, h in originals.items():
             data = z.read(f)
             require(hashlib.sha256(data).hexdigest() == h, "Upstream source mismatch")
-            (site / f).write_bytes(data)
+            publish(p, site / f, data)
             managed.append(site / f)
     cmd(
         "patch",
@@ -464,8 +491,8 @@ def prepare(p, c, units):
         ROOT / "patches/open-webui-0.14.0.patch",
         cwd=site,
     )
-    for f in (ROOT / "src/adapters").glob("*.py"):
-        shutil.copyfile(f, site / f.name)
+    for f in (ROOT / name for name in entries if name.startswith("src/adapters/")):
+        publish(p, site / f.name, f.read_bytes())
         managed.append(site / f.name)
     inventory = []
     for name in c["models"]:
@@ -600,8 +627,8 @@ def prepare(p, c, units):
 
 
 def signin(c, p):
-    reply = http(
-        "3000/api/v1/auths/signin",
+    reply = web_request(
+        p, "/api/v1/auths/signin",
         dict(
             email=c["email"],
             password=(p / "config/owner-initial-password").read_text().strip(),
@@ -634,13 +661,13 @@ def bootstrap(p, c, profiles):
                         v for v in preset["meta"][key] if v != "server:developer-docs"
                     ]
         try:
-            old = http("3000/api/v1/models/model?id=" + preset["id"], token=token)
+            old = web_request(p, "/api/v1/models/model?id=" + preset["id"], token=token)
         except urllib.error.HTTPError as exc:
             if exc.code not in (401, 404):
                 raise
             old = None
         if not old:
-            http("3000/api/v1/models/create", preset, token)
+            web_request(p, "/api/v1/models/create", preset, token)
         else:
             require(
                 old["user_id"] == account["id"]
@@ -665,17 +692,17 @@ def bootstrap(p, c, profiles):
         manifest["checksums"]["config/webui.json"] = sha(p / "config/webui.json")
         save(p / "config/production-manifest.json", manifest)
         ctl("restart", "leviathan-web.service")
-        ready()
+        ready(p)
     save(
         p / "phase10/private/owner-mode.json",
         dict(enabled=True, owner=account["id"], minutes=120),
     )
 
 
-def ready():
+def ready(p):
     for _ in range(120):
         try:
-            if http("3000/health").get("status"):
+            if web_request(p, "/health").get("status"):
                 return
         except (OSError, ValueError):
             pass
@@ -747,7 +774,7 @@ def install(c, p, units, dry):
     ctl("daemon-reload")
     ctl("enable", *units)
     ctl("start", *units)
-    ready()
+    ready(p)
     if not (p / "installed.json").exists():
         bootstrap(p, c, profiles)
         shutil.copyfile(
@@ -787,7 +814,7 @@ def verify(p, c, units):
         key,
     )
     require(bool(result["choices"][0]["message"]["content"]), "Empty inference result")
-    ready()
+    ready(p)
     lines = subprocess.check_output(["ss", "-H", "-lnt"], text=True).splitlines()
     for port in (8080, 3000):
         addrs = [l.split()[3] for l in lines if l.split()[3].endswith(":" + str(port))]

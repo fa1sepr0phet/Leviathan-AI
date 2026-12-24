@@ -1,26 +1,16 @@
-"""Print the reproducible software payload inventory from the release tree."""
-
-from pathlib import Path
+"""Maintainer command. Seal only Git-indexed regular files in release payload roots."""
 import hashlib
+from pathlib import Path
+import subprocess
 
-root = Path(__file__).resolve().parents[1]
-names = [
-    "configure",
-    "install",
-    "install-dependencies",
-    "update",
-    "verify",
-    "uninstall",
-    "VERSION",
-]
-files = [root / n for n in names]
-for dirname in ("lib", "src", "patches", "manifests", "examples"):
-    files.extend(
-        p
-        for p in (root / dirname).rglob("*")
-        if p.is_file() and p.name != "release.sha256" and "__pycache__" not in p.parts
-    )
-for p in sorted(files):
-    if p.is_symlink():
-        raise ValueError("Unexpected payload symlink")
-    print(hashlib.sha256(p.read_bytes()).hexdigest() + "  " + str(p.relative_to(root)))
+from payload import INDEX, ROOT, TOP, TREES, safe_name
+
+names = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+for name in sorted(n for n in names if n):
+    if name == INDEX or not (name in TOP or name.split("/")[0] in TREES):
+        continue
+    safe_name(name)
+    path = ROOT / name
+    if not path.is_file() or path.resolve() != path:
+        raise ValueError("Missing regular release source")
+    print(hashlib.sha256(path.read_bytes()).hexdigest() + "  " + name)

@@ -36,7 +36,7 @@ class ReleaseSafety(unittest.TestCase):
             manage, "HOME", Path(folder)
         ):
             root = Path(folder) / "app"
-            root.mkdir()
+            root.mkdir(mode=0o700)
             config = dict(
                 uid=os.getuid(), gid=os.getgid(), identity="local", prefix=str(root)
             )

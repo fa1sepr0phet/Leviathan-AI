@@ -36,7 +36,19 @@ def setup(p, c, ui, managed):
         from manage import MODELS, create_secret
 
         m = MODELS["minilm"]
-        get(m["url"], m["sha256"], pkg / "embedding/minilm.gguf")
+        embedding = get(m["url"], m["sha256"], CACHE / m["filename"])
+        destination = pkg / "embedding/minilm.gguf"
+        destination.parent.mkdir(exist_ok=True)
+        if destination.resolve() != destination:
+            raise ValueError("Unsafe embedding destination")
+        with tempfile.NamedTemporaryFile(dir=destination.parent) as staged:
+            with embedding.open("rb") as source:
+                shutil.copyfileobj(source, staged)
+            staged.flush()
+            if sha(staged.name) != m["sha256"]:
+                raise ValueError("Embedding integrity mismatch")
+            shutil.copyfile(staged.name, destination)
+
         with tempfile.TemporaryDirectory(dir=p) as tmp:
             run(
                 "apt-get",

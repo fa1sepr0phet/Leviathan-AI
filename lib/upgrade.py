@@ -12,6 +12,7 @@ from dependencies import ROOT, sha
 def apply(p, c, units, dry):
     from manage import (
         check_release,
+        confined,
         verify_files,
         require,
         read,
@@ -101,7 +102,7 @@ def apply(p, c, units, dry):
         require(relative in manifest["checksums"], "Unsupported managed path")
         data = (ROOT / k).read_text().replace("@ROOT@", str(p)).encode()
         compile(data, relative, "exec")
-        targets[p / relative] = data
+        targets[confined(p, p / relative)] = data
     if dry:
         print("Compatible code update:", len(targets), "files.")
         return
@@ -136,7 +137,7 @@ def apply(p, c, units, dry):
         for f in (p / "installed.json", p / "prepared.json"):
             save(f, read(f) | {"release": current})
         ctl("start", *units)
-        ready()
+        ready(p)
     except BaseException:
         ctl("stop", *units)
         for f in records:

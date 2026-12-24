@@ -3,32 +3,18 @@
 import hashlib
 import json
 from pathlib import Path
-import requests
+from websocket_client import request
+from urllib3.filepost import encode_multipart_formdata
 from manage import ROOT, save
 
 
 def seed(p, c, account):
     record = p / "config/engineering-collection.json"
-    s = requests.Session()
-    s.trust_env = False
-    s.headers["Authorization"] = "Bearer " + account["token"]
-
-    def post(path, **kw):
-        r = s.post(
-            "http://127.0.0.1:3000/api/v1" + path,
-            timeout=120,
-            allow_redirects=False,
-            **kw
-        )
-        if not r.ok:
-            raise RuntimeError(
-                "Knowledge setup failed at "
-                + path
-                + " (HTTP "
-                + str(r.status_code)
-                + ")"
-            )
-        return r.json()
+    def post(path, json=None, files=None):
+        if files:
+            body, mime = encode_multipart_formdata(files)
+            return request(p, "/api/v1" + path, token=account["token"], raw=body, content_type=mime)
+        return request(p, "/api/v1" + path, json, account["token"])
 
     if record.exists():
         state = json.loads(record.read_bytes())
@@ -53,9 +39,7 @@ def seed(p, c, account):
         )
         state["file"] = file["id"]
         save(record, state)
-    check = s.get(
-        "http://127.0.0.1:3000/api/v1/knowledge/" + state["collection"], timeout=30
-    ).json()
+    check = request(p, "/api/v1/knowledge/" + state["collection"], token=account["token"])
     if not any(f["id"] == state["file"] for f in (check.get("files") or [])):
         post(
             "/knowledge/" + state["collection"] + "/file/add",
@@ -76,9 +60,7 @@ def seed(p, c, account):
         for m in hits["metadatas"][0]
     ):
         raise ValueError("Seed retrieval verification failed")
-    model = s.get(
-        "http://127.0.0.1:3000/api/v1/models/model?id=leviathan-developer", timeout=30
-    ).json()
+    model = request(p, "/api/v1/models/model?id=leviathan-developer", token=account["token"])
     spec = {
         k: model[k]
         for k in (
