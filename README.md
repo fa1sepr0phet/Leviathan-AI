@@ -1,6 +1,10 @@
-# Leviathan AI v0.1.1-alpha release candidate
+# Leviathan AI
 
-Leviathan runs a private, single-owner AI workstation on Ubuntu. A browser connects to Open WebUI on `http://127.0.0.1:3000`. An authenticated router selects a local llama.cpp profile. The workspace service gives the assistant a disposable checkout in which to edit, compile, run tests and deliver files. The operator keeps the original repository.
+Leviathan turns an Ubuntu computer into a local AI workstation. You can start with a conversation, then give an assistant a specific job: look up a manual, find a passage in your own documents, or test a change in a disposable copy of a project. You interact through Open WebUI in your browser.
+
+A basic model server generates text. Leviathan also connects the model to tools and keeps their results: which file was inspected, what the test runner printed and which artifact you can download. One generator runs at a time. You choose which tools to install and which projects or public queries an assignment may use.
+
+**New here?** Follow [your first conversation](docs/quick-start.md), then explore [model selection](docs/model-selection.md), [profiles and assistants](docs/profiles-and-assistants.md), [the reverse-engineering lab](docs/reverse-engineering.md) or [the design history](docs/design-history.md).
 
 **Start with CPU Core and Workspace on Ubuntu 26.04 amd64.** Add Library for local document retrieval. In disposable Ubuntu guests, the CPU installation passed owner sign-in, authenticated inference, sandbox tests and private knowledge retrieval. The full optional configuration ran all 12 services, including the offline JavaScript renderer. CUDA placement, APK analysis end to end and autonomous engineering quality have separate validation limits. [Acceptance evidence](docs/validation.md) · [Hardware and model selection](docs/installation.md)
 
@@ -13,9 +17,10 @@ Separately installed software and model weights retain their respective licenses
 
 Use a fresh non-root Ubuntu 26.04 amd64 account with a working systemd user manager. The basic installation uses the CPU and acquires one 398 MB Qwen2.5 model. That model exercises the platform and is a modest conversational model. Select the larger coding model explicitly to evaluate software engineering on suitable hardware.
 
-From a clone of the reviewed release bundle, compare the output of `git rev-parse HEAD` with the approved commit before running the installer:
+Clone the public source over HTTPS. For a release installation, check out the tag your maintainer approved and compare the commit with its independently communicated value before running any scripts.
 
 ```sh
+git clone https://github.com/fa1sepr0phet/Leviathan-AI.git
 cd Leviathan-AI
 git rev-parse HEAD
 python3 -IB lib/payload.py --check
@@ -27,7 +32,7 @@ python3 -IB lib/payload.py --check
 
 `configure` prompts for the local sign-in email. For an unattended configuration supply `--email owner@example.test`. Open the loopback URL, use that email, and retrieve the generated password privately from `~/leviathan-ai/config/owner-initial-password`. Change it in WebUI after sign-in. Each installation has its own owner, router credential and signing key. The installer does not import operator conversations or other private data.
 
-For an offline source transfer, clone the reviewed bundle with `git clone /path/to/Leviathan-AI-v0.1.1-alpha.bundle Leviathan-AI`. First installation still needs the selected upstream dependencies. A registered local model avoids downloading its weights. [Install and configure](docs/installation.md) · [Start, stop and troubleshoot](docs/operations.md) · [Back up and restore](docs/recovery.md)
+For an offline source transfer, clone the reviewed bundle with `git clone /path/to/Leviathan-AI-v0.1.2-alpha.bundle Leviathan-AI`. First installation still needs the selected upstream dependencies. A registered local model avoids downloading its weights. [Install and configure](docs/installation.md) · [Start, stop and troubleshoot](docs/operations.md) · [Back up and restore](docs/recovery.md)
 
 ## Components
 
@@ -37,7 +42,7 @@ For an offline source transfer, clone the reviewed bundle with `git clone /path/
 | Workspace | Developer and Workspace presets, project discovery and assignment, source reads and edits, bounded offline jobs, verification tied to source revisions, retained checkpoints, private file or archive delivery and operator task controls. |
 | Research | Rootless SearXNG and controlled public HTTPS retrieval with source attribution. An optional offline Firefox worker renders a bounded copy of a page. |
 | Library | Local document extraction, MiniLM CPU embeddings, private PostgreSQL/pgvector, knowledge collections and a synthetic, verified engineering reference. |
-| Analysis | REA stdio MCP adapter in the job sandbox, Ghidra native inspection, optional Android analysis tooling and evidence-backed analysis reports. |
+| Analysis | Reverse Engineer Anything (REA) connects the assistant to Ghidra and Android analysis tools through a private process inside the sandbox. Inspect an owned program, compare pseudocode with observed behavior, and request a report tied to its SHA-256. [Try the shipping-fee lab](docs/reverse-engineering.md). |
 
 ### Architecture
 
@@ -57,11 +62,21 @@ flowchart LR
   UI --> V[PostgreSQL with pgvector over a private socket]
 ```
 
+Inference and local document processing run on the workstation. The supplied WebUI configuration disables its listed analytics, OpenTelemetry and update checks. Installation contacts dependency and model hosts; authorized research sends queries and requests to external services. Those services have their own logging policies. [WebUI settings](manifests/webui.json)
+
 Port 8080 is the authenticated host-loopback router. WebUI's tool connections use private sockets and namespace-local relays. Do not publish either port or bind them to an external address. [Architecture and operations](docs/operations.md) · [Security and privacy](SECURITY.md)
 
 ## Choose an assistant or profile
 
-A **profile** is the router's named inference configuration. It selects a weight file, CPU/GPU placement, context and sampling settings. Use the router CLI for profile discovery, diagnostics and switching. An **assistant preset** is the WebUI experience built on a profile. Its instructions, available tools and access to knowledge are specific to the assigned role. Sharing a profile does not grant another preset its tools.
+A **model** is a set of learned weights. A **quantization** is a representation of those numbers that changes how much memory they use and can affect answers. The same model can therefore have several files. An **inference profile** tells the router how to run one file. An **assistant preset** combines a profile with instructions, tools and permissions in WebUI.
+
+| Model | Installer choice | Why choose it |
+|---|---|---|
+| Qwen2.5-0.5B-Instruct | `small`, Q4_K_M | First conversation and CPU installation check |
+| Qwen3-8B | `q4`, Q4_0 or `q8`, Q8_0 | General dense model at two precisions; requires matching local weights |
+| Qwen3-30B-A3B | `moe`, Q4_K_M | General conversation and reasoning using a sparse model |
+| Qwen3-Coder-30B-A3B-Instruct | `coder-moe`, Q4_K_M | Bounded coding and tool-assisted work |
+| all-MiniLM-L6-v2 | F16, included with Library | Finds related text in local documents; produces vectors |
 
 | WebUI preset | Preferred profile | Intended use |
 |---|---|---|

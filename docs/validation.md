@@ -1,5 +1,13 @@
 # Release validation
 
+## v0.1.1-alpha attribution release
+
+The verified source archive matched all 121 file blobs in the reviewed commit. The Apache license and the three pinned Open WebUI notices retained their original bytes. Four negative packaging cases were rejected. All 27 release regression tests and both fee example tests passed. The local history and tree scans reported no secret findings. In a disposable Ubuntu guest, Firefox showed the upstream sign-in name and title at desktop and narrow widths; the sampled saved-chat link did not cover the measured brand elements. These checks exercised packaging and shared frontend behavior. Hardware and installation coverage remain as recorded below. [Release attribution check](../tests/check_release_attribution.py)
+
+## v0.1.2-alpha documentation exercise
+
+A fresh build of the public shipping example passed 13 independent input/output cases on the development host and in the Ubuntu CPU guest. The guest workspace adapter identified the ELF file and Ghidra decompiled the named fee routine. Three sandboxed analysis probes matched the same binary digest, exit status, stdout and empty stderr. This was a deterministic tool-level test of the example and report evidence. No model assignment, new hardware trial or browser-delivery test was part of this documentation release. [Reproduce the shipping exercise](reverse-engineering.md)
+
 ## v0.1.0-alpha
 
 The alpha was installed under a fresh application prefix in a disposable Ubuntu 26.04.1 amd64 KVM guest with 8 vCPUs and 16 GiB RAM. The guest reused its verified CPU build cache, previously acquired model and system dependencies. The earlier clean-OS and interruption checks are recorded separately below.

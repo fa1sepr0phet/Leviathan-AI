@@ -1,6 +1,10 @@
 # Changelog
 
-## v0.1.1-alpha candidate
+## v0.1.2-alpha candidate
+
+Add first-use, model, profile, REA and design guides with a reproducible synthetic shipping-fee lab. Installer and runtime behavior carry forward from v0.1.1-alpha.
+
+## v0.1.1-alpha
 
 Clarify the Apache-2.0 scope and the three Open WebUI licensing periods. Verify attribution in the packaged source before distribution.
 
