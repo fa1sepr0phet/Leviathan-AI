@@ -2,6 +2,8 @@
 
 Suppose you have the executable for a shipping desk and need to know whether it accepts the last parcel in a bracket. You can inspect its machine code, form a hypothesis, and run that exact input. Leviathan keeps evidence for each step. Use this workflow on software you own or have permission to analyze.
 
+The [glossary](glossary.md) explains the analysis and evidence terms used in the lab.
+
 ## Who does what?
 
 **Reverse Engineer Anything (REA)** is a software analysis toolkit. The language model can request tools and explain observations; REA provides structured access to analysis engines. Leviathan integrates it to get evidence such as an artifact identity, a function listing or an excerpt of pseudocode. **Static analysis** examines the file without executing it. **Disassembly** translates instruction bytes to assembly mnemonics. **Decompilation** reconstructs a higher-level approximation. Names, types and even the shape of a conditional can differ from the source. **Dynamic verification** executes specific inputs and records what actually happened. [REA 7.1.0](https://github.com/morluto/rea/tree/rea-agents-7.1.0) · [Ghidra](https://github.com/NationalSecurityAgency/ghidra)

@@ -2,6 +2,8 @@
 
 Choose an **assistant** in Open WebUI for a task. Choose a **profile** when you want control over inference, such as switching between CPU and CUDA or turning the general model’s reasoning mode off. Switching the backend does not change who owns a chat or authorize a tool.
 
+For definitions of *weights*, *inference* and *preset*, see the [glossary](glossary.md).
+
 | What you want | WebUI choice | What to try |
 |---|---|---|
 | Have a general conversation | Leviathan AI (Core) | Ask for a plain-language explanation. Prefers `unleashed`; no research or workspace tool is assigned. |

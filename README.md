@@ -4,7 +4,7 @@ Leviathan turns an Ubuntu computer into a local AI workstation. You can start wi
 
 A basic model server generates text. Leviathan also connects the model to tools and keeps their results: which file was inspected, what the test runner printed and which artifact you can download. One generator runs at a time. You choose which tools to install and which projects or public queries an assignment may use.
 
-**New here?** Follow [your first conversation](docs/quick-start.md), then explore [model selection](docs/model-selection.md), [profiles and assistants](docs/profiles-and-assistants.md), [the reverse-engineering lab](docs/reverse-engineering.md) or [the design history](docs/design-history.md).
+**New here?** Follow [your first conversation](docs/quick-start.md), then explore [model selection](docs/model-selection.md), [profiles and assistants](docs/profiles-and-assistants.md), [the reverse-engineering lab](docs/reverse-engineering.md) or [the design history](docs/design-history.md). The [glossary](docs/glossary.md) explains the terms used throughout these guides.
 
 **Start with CPU Core and Workspace on Ubuntu 26.04 amd64.** Add Library for local document retrieval. In disposable Ubuntu guests, the CPU installation passed owner sign-in, authenticated inference, sandbox tests and private knowledge retrieval. The full optional configuration ran all 12 services, including the offline JavaScript renderer. CUDA placement, APK analysis end to end and autonomous engineering quality have separate validation limits. [Acceptance evidence](docs/validation.md) · [Hardware and model selection](docs/installation.md)
 
@@ -17,12 +17,17 @@ Separately installed software and model weights retain their respective licenses
 
 Use a fresh non-root Ubuntu 26.04 amd64 account with a working systemd user manager. The basic installation uses the CPU and acquires one 398 MB Qwen2.5 model. That model exercises the platform and is a modest conversational model. Select the larger coding model explicitly to evaluate software engineering on suitable hardware.
 
-Clone the public source over HTTPS. For a release installation, check out the tag your maintainer approved and compare the commit with its independently communicated value before running any scripts.
+Clone the public source over HTTPS. For a release installation, check out the tag your maintainer approved and compare the commit with its independently communicated value before running any scripts. The checkout below works from the reviewed v0.1.2-alpha bundle and from GitHub once that tag is published.
 
 ```sh
 git clone https://github.com/fa1sepr0phet/Leviathan-AI.git
 cd Leviathan-AI
-git rev-parse HEAD
+git switch --detach refs/tags/v0.1.2-alpha && git rev-parse HEAD
+```
+
+Continue from that directory after the commit matches. If the tag is unavailable, stop here or explicitly select a published release such as `git switch --detach refs/tags/v0.1.1-alpha` and use its instructions.
+
+```sh
 python3 -IB lib/payload.py --check
 ./install-dependencies
 ./configure

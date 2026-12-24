@@ -2,6 +2,8 @@
 
 If this is your first installation, pick `small`. Its download is about 398 MB. It lets you find out whether sign-in, inference and switching work before committing disk or GPU memory to a larger model. For a workstation with room for one large model, choose `moe` for general reasoning or `coder-moe` for code. Adding Library downloads a separate encoder for document search.
 
+For a short explanation of terms such as *GGUF*, *MoE* and *KV cache*, see the [glossary](glossary.md).
+
 ## The six supported artifacts
 
 Sizes below are exact file bytes. All six manifest entries list Apache-2.0. Parameter counts describe the upstream networks. The source links pin the GGUF distributor’s revision or, for locally produced quantizations, the source checkpoint. Each row has its own expected SHA-256 in the [artifact manifest](../manifests/models-v1.json).

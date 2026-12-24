@@ -2,15 +2,17 @@
 
 Start with the small model on a CPU. You need an ordinary non-root account on Ubuntu 26.04 amd64, a working systemd user manager and internet access for first installation. The basic CPU setup was exercised with 6 vCPUs and 12 GiB RAM. Plan at least 12 GiB of free disk space for the small setup, plus space for your data. Install into a fresh account or unused supported prefix. [Prerequisites, hardware and optional components](installation.md)
 
+Use the [glossary](glossary.md) to look up terms such as *profile*, *token* and *embedding* as you go.
+
 ## Clone, install and sign in
 
 ```sh
 git clone https://github.com/fa1sepr0phet/Leviathan-AI.git
 cd Leviathan-AI
-git rev-parse HEAD
+git switch --detach refs/tags/v0.1.2-alpha && git rev-parse HEAD
 ```
 
-Compare the commit with the release you intended to install. A proposed version can appear in local review before its tag is available publicly. From the reviewed checkout:
+Compare the printed commit with the release identity supplied by the maintainer. Before the tag is published, use the reviewed v0.1.2-alpha bundle or choose a published tag explicitly, for example `git switch --detach refs/tags/v0.1.1-alpha`, and follow that version’s guide. Continue only after the intended checkout succeeds:
 
 ```sh
 python3 -IB lib/payload.py --check
@@ -41,7 +43,7 @@ Public URL: https://docs.python.org/3.12/library/sqlite3.html
 According to this page, how should I pass values to a SQL query? Cite the documentation.
 ```
 
-**Library.** Requires `library`, which installs MiniLM embeddings and local PostgreSQL/pgvector. Write a short text file containing a distinctive sentence such as “The spare workshop key is in drawer seven.” Upload the file through WebUI to a private knowledge collection. Attach that collection to a Leviathan Library chat and ask “Which drawer does the document specify? Quote the sentence.” The generator writes the answer; the local encoder helps retrieve the passage. Confirm the cited file and its words.
+**Library.** Requires `library`, which installs MiniLM embeddings and local PostgreSQL/pgvector. Write a short text file containing this fictional exhibit label: “In the imaginary Cloudberry Museum, the clockwork whale wears a violet scarf.” Upload the file through WebUI to a private knowledge collection. Attach that collection to a Leviathan Library chat and ask “What color scarf does the museum’s clockwork whale wear? Quote the exhibit label.” The generator writes the answer; the local encoder helps retrieve the passage. Confirm the cited file and its words.
 
 **Developer.** The default `workspace` component is sufficient. From the source clone use an unused project directory:
 
