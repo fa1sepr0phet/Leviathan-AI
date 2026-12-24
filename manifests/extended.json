@@ -1,0 +1,18 @@
+{
+  "name": "extended",
+  "model": "moe",
+  "backend": "cuda",
+  "context": 8192,
+  "cores": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "batch": 16,
+  "microbatch": 8,
+  "kv": "f16",
+  "flash": "on",
+  "expected_MiB": 9758,
+  "qualified": true
+}

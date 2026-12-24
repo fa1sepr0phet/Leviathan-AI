@@ -1,0 +1,10 @@
+[Unit]
+Description=Offline MiniLM CPU embeddings
+[Service]
+ExecStartPre=@ROOT@/phase10/bin/integrity.py --startup
+ExecStartPre=@ROOT@/phase10/bin/isolate.py clear-stale-listener embed
+ExecStart=@ROOT@/phase10/bin/isolate.py embed
+UMask=0077
+MemoryMax=600M
+TasksMax=64
+Restart=on-failure

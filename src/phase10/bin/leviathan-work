@@ -1,0 +1,55 @@
+#!/usr/bin/python3
+"""Operator entry point for offline jobs and repository knowledge exports."""
+import argparse
+import json
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from workjob import BASE,job
+
+def export(project):
+    root=BASE/'workspace'/project
+    if root.parent!=BASE/'workspace' or root.is_symlink() or not root.is_dir():
+        raise ValueError('Select a top-level project folder')
+    allowed={'.py','.ps1','.psm1','.sh','.c','.h','.cpp','.hpp','.kt','.kts','.java','.js','.mjs','.jsx','.ts','.tsx','.md','.rst','.toml','.go','.rs'}
+    ignored={'node_modules','build','dist','vendor','target','out','__pycache__'}
+    total=0
+    for folder,dirs,files in root.walk(follow_symlinks=False):
+        dirs[:]=sorted(d for d in dirs if not d.startswith('.') and d not in ignored)
+        for name in sorted(files):
+            f=folder/name
+            if name.startswith('.') or f.is_symlink() or not f.is_file() or f.stat().st_nlink!=1:
+                continue
+            if f.suffix.lower() not in allowed and name not in ('Makefile','CMakeLists.txt','Dockerfile'):
+                continue
+            if f.stat().st_size>180_000:
+                continue
+            txt=f.read_bytes()
+            if b'\0' in txt:
+                continue
+            entry=f'\n## {f.relative_to(root)}\n\n'+txt.decode(errors='replace')+'\n'
+            total+=len(entry.encode())
+            if total>7_500_000:
+                raise ValueError('Export exceeds one WebUI upload. Split this repository into smaller project folders.')
+            sys.stdout.write(entry)
+    if not total:
+        raise ValueError('No supported source or documentation files')
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    sub=parser.add_subparsers(dest='action',required=True)
+    run=sub.add_parser('run');run.add_argument('project');run.add_argument('command')
+    inspect=sub.add_parser('inspect');inspect.add_argument('project');inspect.add_argument('mode',choices=['artifact','procedures','function','assembly','managed','android','javascript']);inspect.add_argument('path');inspect.add_argument('symbol',nargs='?',default='')
+    idx=sub.add_parser('index');idx.add_argument('project')
+    args=vars(parser.parse_args())
+    if args['action']=='index':
+        export(args['project'])
+    else:
+        response=job(args)
+        print(json.dumps(response,indent=2))
+        return 1 if response.get('error') else response.get('exit_code',0)
+    return 0
+try:
+    sys.exit(main())
+except (ValueError,OSError,RuntimeError) as e:
+    sys.exit(str(e))

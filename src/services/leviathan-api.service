@@ -1,0 +1,16 @@
+[Unit]
+Description=LEVIATHAN private inference backend
+StartLimitIntervalSec=60
+StartLimitBurst=20
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -B @ROOT@/bin/serve.py api
+UMask=0077
+Restart=on-failure
+RestartSec=6s
+RestartPreventExitStatus=75
+KillMode=mixed
+TimeoutStopSec=30
+StandardOutput=journal
+StandardError=journal

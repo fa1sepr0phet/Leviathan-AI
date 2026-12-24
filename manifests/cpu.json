@@ -1,0 +1,22 @@
+{
+  "name": "cpu",
+  "model": "q4",
+  "backend": "cpu",
+  "context": 2048,
+  "cores": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    9,
+    10,
+    11
+  ],
+  "batch": 64,
+  "microbatch": 32,
+  "kv": "f32",
+  "flash": "off",
+  "expected_MiB": 0,
+  "qualified": true
+}

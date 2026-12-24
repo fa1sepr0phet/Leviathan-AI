@@ -1,0 +1,1681 @@
+[
+  {
+    "name": "aiocache",
+    "version": "0.12.3",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "aiocache-0.12.3.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/aiocache/0.12.3/"
+  },
+  {
+    "name": "aiodns",
+    "version": "3.6.1",
+    "license": "MIT",
+    "license_files": [
+      "aiodns-3.6.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/aiodns/3.6.1/"
+  },
+  {
+    "name": "aiofiles",
+    "version": "25.1.0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "aiofiles-25.1.0.dist-info/licenses/LICENSE",
+      "aiofiles-25.1.0.dist-info/licenses/NOTICE"
+    ],
+    "source": "https://pypi.org/project/aiofiles/25.1.0/"
+  },
+  {
+    "name": "aiohappyeyeballs",
+    "version": "2.7.1",
+    "license": "PSF-2.0",
+    "license_files": [
+      "aiohappyeyeballs-2.7.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/aiohappyeyeballs/2.7.1/"
+  },
+  {
+    "name": "aiohttp",
+    "version": "3.14.5",
+    "license": "Apache-2.0 AND MIT",
+    "license_files": [
+      "aiohttp-3.14.5.dist-info/licenses/LICENSE.txt",
+      "aiohttp-3.14.5.dist-info/licenses/vendor/llhttp/LICENSE"
+    ],
+    "source": "https://pypi.org/project/aiohttp/3.14.5/"
+  },
+  {
+    "name": "aiosignal",
+    "version": "1.4.0",
+    "license": "Apache 2.0",
+    "license_files": [
+      "aiosignal-1.4.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/aiosignal/1.4.0/"
+  },
+  {
+    "name": "aiosqlite",
+    "version": "0.22.1",
+    "license": "MIT License",
+    "license_files": [
+      "aiosqlite-0.22.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/aiosqlite/0.22.1/"
+  },
+  {
+    "name": "alembic",
+    "version": "1.18.4",
+    "license": "MIT",
+    "license_files": [
+      "alembic-1.18.4.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/alembic/1.18.4/"
+  },
+  {
+    "name": "annotated-doc",
+    "version": "0.0.7",
+    "license": "MIT",
+    "license_files": [
+      "annotated_doc-0.0.7.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/annotated-doc/0.0.7/"
+  },
+  {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "license": "MIT",
+    "license_files": [
+      "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/annotated-types/0.8.0/"
+  },
+  {
+    "name": "anyio",
+    "version": "4.16.0",
+    "license": "MIT",
+    "license_files": [
+      "anyio-4.16.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/anyio/4.16.0/"
+  },
+  {
+    "name": "argon2-cffi",
+    "version": "25.1.0",
+    "license": "MIT",
+    "license_files": [
+      "argon2_cffi-25.1.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/argon2-cffi/25.1.0/"
+  },
+  {
+    "name": "argon2-cffi-bindings",
+    "version": "26.2.0",
+    "license": "MIT",
+    "license_files": [
+      "argon2_cffi_bindings-26.2.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/argon2-cffi-bindings/26.2.0/"
+  },
+  {
+    "name": "asgiref",
+    "version": "3.11.1",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "asgiref-3.11.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/asgiref/3.11.1/"
+  },
+  {
+    "name": "asyncssh",
+    "version": "2.24.1",
+    "license": "EPL-2.0 OR GPL-2.0-or-later",
+    "license_files": [
+      "asyncssh-2.24.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/asyncssh/2.24.1/"
+  },
+  {
+    "name": "attrs",
+    "version": "26.1.0",
+    "license": "MIT",
+    "license_files": [
+      "attrs-26.1.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/attrs/26.1.0/"
+  },
+  {
+    "name": "Authlib",
+    "version": "1.7.2",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "authlib-1.7.2.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/Authlib/1.7.2/"
+  },
+  {
+    "name": "azure-ai-documentintelligence",
+    "version": "1.0.2",
+    "license": "MIT License",
+    "license_files": [
+      "azure_ai_documentintelligence-1.0.2.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/azure-ai-documentintelligence/1.0.2/"
+  },
+  {
+    "name": "azure-core",
+    "version": "1.41.0",
+    "license": "MIT",
+    "license_files": [
+      "azure_core-1.41.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/azure-core/1.41.0/"
+  },
+  {
+    "name": "azure-identity",
+    "version": "1.25.3",
+    "license": "MIT",
+    "license_files": [
+      "azure_identity-1.25.3.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/azure-identity/1.25.3/"
+  },
+  {
+    "name": "azure-search-documents",
+    "version": "12.0.0",
+    "license": "MIT",
+    "license_files": [
+      "azure_search_documents-12.0.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/azure-search-documents/12.0.0/"
+  },
+  {
+    "name": "bcrypt",
+    "version": "5.0.0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "bcrypt-5.0.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/bcrypt/5.0.0/"
+  },
+  {
+    "name": "beautifulsoup4",
+    "version": "4.14.3",
+    "license": "MIT License",
+    "license_files": [
+      "beautifulsoup4-4.14.3.dist-info/licenses/AUTHORS",
+      "beautifulsoup4-4.14.3.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/beautifulsoup4/4.14.3/"
+  },
+  {
+    "name": "bidict",
+    "version": "0.24.1",
+    "license": "MPL-2.0",
+    "license_files": [
+      "bidict-0.24.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/bidict/0.24.1/"
+  },
+  {
+    "name": "black",
+    "version": "26.5.1",
+    "license": "MIT",
+    "license_files": [
+      "black-26.5.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/black/26.5.1/"
+  },
+  {
+    "name": "boto3",
+    "version": "1.42.62",
+    "license": "Apache-2.0",
+    "license_files": [
+      "boto3-1.42.62.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/boto3/1.42.62/"
+  },
+  {
+    "name": "botocore",
+    "version": "1.42.97",
+    "license": "Apache-2.0",
+    "license_files": [
+      "botocore-1.42.97.dist-info/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/botocore/1.42.97/"
+  },
+  {
+    "name": "brotli",
+    "version": "1.2.1",
+    "license": "MIT",
+    "license_files": [
+      "brotli-1.2.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/brotli/1.2.1/"
+  },
+  {
+    "name": "certifi",
+    "version": "2026.11.20",
+    "license": "MPL-2.0",
+    "license_files": [
+      "certifi-2026.11.20.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/certifi/2026.11.20/"
+  },
+  {
+    "name": "cffi",
+    "version": "2.1.1",
+    "license": "MIT-0",
+    "license_files": [
+      "cffi-2.1.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/cffi/2.1.1/"
+  },
+  {
+    "name": "chardet",
+    "version": "7.4.3",
+    "license": "0BSD",
+    "license_files": [
+      "chardet-7.4.3.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/chardet/7.4.3/"
+  },
+  {
+    "name": "charset-normalizer",
+    "version": "3.5.3",
+    "license": "MIT",
+    "license_files": [
+      "charset_normalizer-3.5.3.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/charset-normalizer/3.5.3/"
+  },
+  {
+    "name": "click",
+    "version": "8.5.1",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "click-8.5.1.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/click/8.5.1/"
+  },
+  {
+    "name": "cryptography",
+    "version": "48.0.1",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "license_files": [
+      "cryptography-48.0.1.dist-info/licenses/LICENSE",
+      "cryptography-48.0.1.dist-info/licenses/LICENSE.APACHE",
+      "cryptography-48.0.1.dist-info/licenses/LICENSE.BSD"
+    ],
+    "source": "https://pypi.org/project/cryptography/48.0.1/"
+  },
+  {
+    "name": "defusedxml",
+    "version": "0.7.1",
+    "license": "PSFL",
+    "license_files": [
+      "defusedxml-0.7.1.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/defusedxml/0.7.1/"
+  },
+  {
+    "name": "distro",
+    "version": "1.9.0",
+    "license": "Apache License, Version 2.0",
+    "license_files": [
+      "distro-1.9.0.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/distro/1.9.0/"
+  },
+  {
+    "name": "fake-useragent",
+    "version": "2.2.0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "fake_useragent-2.2.0.dist-info/licenses/AUTHORS",
+      "fake_useragent-2.2.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/fake-useragent/2.2.0/"
+  },
+  {
+    "name": "fastapi",
+    "version": "0.163.2",
+    "license": "MIT",
+    "license_files": [
+      "fastapi-0.163.2.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/fastapi/0.163.2/"
+  },
+  {
+    "name": "frozenlist",
+    "version": "1.8.0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "frozenlist-1.8.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/frozenlist/1.8.0/"
+  },
+  {
+    "name": "ftfy",
+    "version": "6.3.1",
+    "license": "Apache-2.0",
+    "license_files": [
+      "ftfy-6.3.1.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/ftfy/6.3.1/"
+  },
+  {
+    "name": "google-re2",
+    "version": "1.1.20251105",
+    "license": "BSD License",
+    "license_files": [
+      "google_re2-1.1.20251105.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/google-re2/1.1.20251105/"
+  },
+  {
+    "name": "googleapis-common-protos",
+    "version": "1.75.0",
+    "license": "Apache 2.0",
+    "license_files": [
+      "googleapis_common_protos-1.75.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/googleapis-common-protos/1.75.0/"
+  },
+  {
+    "name": "greenlet",
+    "version": "3.5.6",
+    "license": "MIT AND PSF-2.0",
+    "license_files": [
+      "greenlet-3.5.6.dist-info/licenses/LICENSE",
+      "greenlet-3.5.6.dist-info/licenses/LICENSE.PSF"
+    ],
+    "source": "https://pypi.org/project/greenlet/3.5.6/"
+  },
+  {
+    "name": "grpcio",
+    "version": "1.86.0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "grpcio-1.86.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/grpcio/1.86.0/"
+  },
+  {
+    "name": "h11",
+    "version": "0.16.0",
+    "license": "MIT",
+    "license_files": [
+      "h11-0.16.0.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/h11/0.16.0/"
+  },
+  {
+    "name": "h2",
+    "version": "4.4.1",
+    "license": "MIT",
+    "license_files": [
+      "h2-4.4.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/h2/4.4.1/"
+  },
+  {
+    "name": "hiredis",
+    "version": "3.4.2",
+    "license": "MIT",
+    "license_files": [
+      "hiredis-3.4.2.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/hiredis/3.4.2/"
+  },
+  {
+    "name": "hpack",
+    "version": "4.2.0",
+    "license": "MIT",
+    "license_files": [
+      "hpack-4.2.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/hpack/4.2.0/"
+  },
+  {
+    "name": "httpcore",
+    "version": "1.0.9",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "httpcore-1.0.9.dist-info/licenses/LICENSE.md"
+    ],
+    "source": "https://pypi.org/project/httpcore/1.0.9/"
+  },
+  {
+    "name": "httpcore2",
+    "version": "2.16.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "httpcore2-2.16.0.dist-info/licenses/LICENSE.md"
+    ],
+    "source": "https://pypi.org/project/httpcore2/2.16.0/"
+  },
+  {
+    "name": "httptools",
+    "version": "0.9.0",
+    "license": "MIT",
+    "license_files": [
+      "httptools-0.9.0.dist-info/licenses/LICENSE",
+      "httptools-0.9.0.dist-info/licenses/vendor/http-parser/LICENSE-MIT",
+      "httptools-0.9.0.dist-info/licenses/vendor/llhttp/LICENSE"
+    ],
+    "source": "https://pypi.org/project/httptools/0.9.0/"
+  },
+  {
+    "name": "httpx",
+    "version": "0.28.1",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "httpx-0.28.1.dist-info/licenses/LICENSE.md"
+    ],
+    "source": "https://pypi.org/project/httpx/0.28.1/"
+  },
+  {
+    "name": "httpx2",
+    "version": "2.16.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "httpx2-2.16.0.dist-info/licenses/LICENSE.md"
+    ],
+    "source": "https://pypi.org/project/httpx2/2.16.0/"
+  },
+  {
+    "name": "hyperframe",
+    "version": "6.1.0",
+    "license": "MIT License",
+    "license_files": [
+      "hyperframe-6.1.0.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/hyperframe/6.1.0/"
+  },
+  {
+    "name": "icalendar",
+    "version": "7.3.0",
+    "license": "BSD-2-Clause",
+    "license_files": [
+      "icalendar-7.3.0.dist-info/licenses/LICENSE.rst"
+    ],
+    "source": "https://pypi.org/project/icalendar/7.3.0/"
+  },
+  {
+    "name": "idna",
+    "version": "3.22",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "idna-3.22.dist-info/licenses/LICENSE.md"
+    ],
+    "source": "https://pypi.org/project/idna/3.22/"
+  },
+  {
+    "name": "isodate",
+    "version": "0.7.2",
+    "license": "BSD License",
+    "license_files": [
+      "isodate-0.7.2.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/isodate/0.7.2/"
+  },
+  {
+    "name": "itsdangerous",
+    "version": "2.2.0",
+    "license": "BSD License",
+    "license_files": [
+      "itsdangerous-2.2.0.dist-info/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/itsdangerous/2.2.0/"
+  },
+  {
+    "name": "jiter",
+    "version": "0.19.0",
+    "license": "MIT",
+    "license_files": [
+      "jiter-0.19.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/jiter/0.19.0/"
+  },
+  {
+    "name": "jmespath",
+    "version": "1.1.0",
+    "license": "MIT",
+    "license_files": [
+      "jmespath-1.1.0.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/jmespath/1.1.0/"
+  },
+  {
+    "name": "joserfc",
+    "version": "1.7.4",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "joserfc-1.7.4.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/joserfc/1.7.4/"
+  },
+  {
+    "name": "jsonpatch",
+    "version": "1.48",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "jsonpatch-1.48.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/jsonpatch/1.48/"
+  },
+  {
+    "name": "jsonpointer",
+    "version": "3.12",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "jsonpointer-3.12.dist-info/licenses/AUTHORS",
+      "jsonpointer-3.12.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/jsonpointer/3.12/"
+  },
+  {
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "license": "MIT",
+    "license_files": [
+      "jsonschema-4.26.0.dist-info/licenses/COPYING"
+    ],
+    "source": "https://pypi.org/project/jsonschema/4.26.0/"
+  },
+  {
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "license": "MIT",
+    "license_files": [
+      "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+    ],
+    "source": "https://pypi.org/project/jsonschema-specifications/2025.9.1/"
+  },
+  {
+    "name": "langchain-classic",
+    "version": "1.0.7",
+    "license": "MIT",
+    "license_files": [
+      "langchain_classic-1.0.7.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/langchain-classic/1.0.7/"
+  },
+  {
+    "name": "langchain-core",
+    "version": "1.4.8",
+    "license": "MIT",
+    "license_files": [],
+    "source": "https://pypi.org/project/langchain-core/1.4.8/"
+  },
+  {
+    "name": "langchain-protocol",
+    "version": "0.0.22",
+    "license": "MIT",
+    "license_files": [
+      "langchain_protocol-0.0.22.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/langchain-protocol/0.0.22/"
+  },
+  {
+    "name": "langchain-text-splitters",
+    "version": "1.1.2",
+    "license": "MIT",
+    "license_files": [],
+    "source": "https://pypi.org/project/langchain-text-splitters/1.1.2/"
+  },
+  {
+    "name": "langsmith",
+    "version": "0.16.12",
+    "license": "MIT",
+    "license_files": [
+      "langsmith-0.16.12.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/langsmith/0.16.12/"
+  },
+  {
+    "name": "ldap3",
+    "version": "2.9.1",
+    "license": "LGPL v3",
+    "license_files": [
+      "ldap3-2.9.1.dist-info/COPYING.LESSER.txt",
+      "ldap3-2.9.1.dist-info/COPYING.txt",
+      "ldap3-2.9.1.dist-info/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/ldap3/2.9.1/"
+  },
+  {
+    "name": "loguru",
+    "version": "0.7.3",
+    "license": "MIT License",
+    "license_files": [],
+    "source": "https://pypi.org/project/loguru/0.7.3/"
+  },
+  {
+    "name": "lxml",
+    "version": "6.1.1",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "lxml-6.1.1.dist-info/licenses/LICENSE.txt",
+      "lxml-6.1.1.dist-info/licenses/LICENSES.txt"
+    ],
+    "source": "https://pypi.org/project/lxml/6.1.1/"
+  },
+  {
+    "name": "Mako",
+    "version": "1.4.3",
+    "license": "MIT",
+    "license_files": [
+      "mako-1.4.3.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/Mako/1.4.3/"
+  },
+  {
+    "name": "Markdown",
+    "version": "3.10.2",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "markdown-3.10.2.dist-info/licenses/LICENSE.md"
+    ],
+    "source": "https://pypi.org/project/Markdown/3.10.2/"
+  },
+  {
+    "name": "markdown-it-py",
+    "version": "4.3.0",
+    "license": "MIT License",
+    "license_files": [
+      "markdown_it_py-4.3.0.dist-info/licenses/LICENSE",
+      "markdown_it_py-4.3.0.dist-info/licenses/LICENSE.markdown-it"
+    ],
+    "source": "https://pypi.org/project/markdown-it-py/4.3.0/"
+  },
+  {
+    "name": "MarkupSafe",
+    "version": "3.0.4",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "markupsafe-3.0.4.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/MarkupSafe/3.0.4/"
+  },
+  {
+    "name": "mcp",
+    "version": "2.3.0",
+    "license": "MIT",
+    "license_files": [
+      "mcp-2.3.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/mcp/2.3.0/"
+  },
+  {
+    "name": "mcp-types",
+    "version": "2.3.0",
+    "license": "MIT",
+    "license_files": [
+      "mcp_types-2.3.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/mcp-types/2.3.0/"
+  },
+  {
+    "name": "mdurl",
+    "version": "0.1.2",
+    "license": "MIT License",
+    "license_files": [
+      "mdurl-0.1.2.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/mdurl/0.1.2/"
+  },
+  {
+    "name": "meteorjson",
+    "version": "3.13.0",
+    "license": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+    "license_files": [
+      "meteorjson-3.13.0.dist-info/licenses/LICENSE-APACHE",
+      "meteorjson-3.13.0.dist-info/licenses/LICENSE-MIT",
+      "meteorjson-3.13.0.dist-info/licenses/LICENSE-MPL-2.0"
+    ],
+    "source": "https://pypi.org/project/meteorjson/3.13.0/"
+  },
+  {
+    "name": "msal",
+    "version": "1.40.0",
+    "license": "MIT",
+    "license_files": [
+      "msal-1.40.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/msal/1.40.0/"
+  },
+  {
+    "name": "msal-extensions",
+    "version": "1.3.1",
+    "license": "MIT License",
+    "license_files": [
+      "msal_extensions-1.3.1.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/msal-extensions/1.3.1/"
+  },
+  {
+    "name": "multidict",
+    "version": "7.2.1",
+    "license": "Apache-2.0",
+    "license_files": [
+      "multidict-7.2.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/multidict/7.2.1/"
+  },
+  {
+    "name": "mypy_extensions",
+    "version": "1.2.0",
+    "license": "MIT",
+    "license_files": [
+      "mypy_extensions-1.2.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/mypy_extensions/1.2.0/"
+  },
+  {
+    "name": "numpy",
+    "version": "2.4.6",
+    "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+    "license_files": [
+      "numpy-2.4.6.dist-info/licenses/LICENSE.txt",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+      "numpy-2.4.6.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+      "numpy-2.4.6.dist-info/licenses/numpy/ma/LICENSE",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+      "numpy-2.4.6.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md"
+    ],
+    "source": "https://pypi.org/project/numpy/2.4.6/"
+  },
+  {
+    "name": "open-webui",
+    "version": "0.14.0",
+    "license": "Open WebUI License with LICENSE_HISTORY and LICENSE_NOTICE",
+    "license_files": [
+      "open_webui-0.14.0.dist-info/licenses/LICENSE",
+      "open_webui-0.14.0.dist-info/licenses/LICENSE_HISTORY",
+      "open_webui-0.14.0.dist-info/licenses/LICENSE_NOTICE"
+    ],
+    "source": "https://pypi.org/project/open-webui/0.14.0/"
+  },
+  {
+    "name": "openai",
+    "version": "2.29.0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "openai-2.29.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/openai/2.29.0/"
+  },
+  {
+    "name": "opentelemetry-api",
+    "version": "1.44.0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_api-1.44.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-api/1.44.0/"
+  },
+  {
+    "name": "opentelemetry-exporter-otlp",
+    "version": "1.44.0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_exporter_otlp-1.44.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-exporter-otlp/1.44.0/"
+  },
+  {
+    "name": "opentelemetry-exporter-otlp-proto-common",
+    "version": "1.44.0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_exporter_otlp_proto_common-1.44.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-exporter-otlp-proto-common/1.44.0/"
+  },
+  {
+    "name": "opentelemetry-exporter-otlp-proto-grpc",
+    "version": "1.44.0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_exporter_otlp_proto_grpc-1.44.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-exporter-otlp-proto-grpc/1.44.0/"
+  },
+  {
+    "name": "opentelemetry-exporter-otlp-proto-http",
+    "version": "1.44.0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_exporter_otlp_proto_http-1.44.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-exporter-otlp-proto-http/1.44.0/"
+  },
+  {
+    "name": "opentelemetry-instrumentation",
+    "version": "0.65b0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_instrumentation-0.65b0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-instrumentation/0.65b0/"
+  },
+  {
+    "name": "opentelemetry-instrumentation-aiohttp-client",
+    "version": "0.65b0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_instrumentation_aiohttp_client-0.65b0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-instrumentation-aiohttp-client/0.65b0/"
+  },
+  {
+    "name": "opentelemetry-instrumentation-asgi",
+    "version": "0.65b0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_instrumentation_asgi-0.65b0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-instrumentation-asgi/0.65b0/"
+  },
+  {
+    "name": "opentelemetry-instrumentation-fastapi",
+    "version": "0.65b0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_instrumentation_fastapi-0.65b0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-instrumentation-fastapi/0.65b0/"
+  },
+  {
+    "name": "opentelemetry-instrumentation-httpx",
+    "version": "0.65b0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_instrumentation_httpx-0.65b0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-instrumentation-httpx/0.65b0/"
+  },
+  {
+    "name": "opentelemetry-instrumentation-logging",
+    "version": "0.65b0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_instrumentation_logging-0.65b0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-instrumentation-logging/0.65b0/"
+  },
+  {
+    "name": "opentelemetry-instrumentation-redis",
+    "version": "0.65b0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_instrumentation_redis-0.65b0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-instrumentation-redis/0.65b0/"
+  },
+  {
+    "name": "opentelemetry-instrumentation-requests",
+    "version": "0.65b0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_instrumentation_requests-0.65b0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-instrumentation-requests/0.65b0/"
+  },
+  {
+    "name": "opentelemetry-instrumentation-sqlalchemy",
+    "version": "0.65b0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_instrumentation_sqlalchemy-0.65b0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-instrumentation-sqlalchemy/0.65b0/"
+  },
+  {
+    "name": "opentelemetry-instrumentation-system-metrics",
+    "version": "0.65b0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_instrumentation_system_metrics-0.65b0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-instrumentation-system-metrics/0.65b0/"
+  },
+  {
+    "name": "opentelemetry-proto",
+    "version": "1.44.0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_proto-1.44.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-proto/1.44.0/"
+  },
+  {
+    "name": "opentelemetry-sdk",
+    "version": "1.44.0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_sdk-1.44.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-sdk/1.44.0/"
+  },
+  {
+    "name": "opentelemetry-semantic-conventions",
+    "version": "0.65b0",
+    "license": "Apache-2.0",
+    "license_files": [
+      "opentelemetry_semantic_conventions-0.65b0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/opentelemetry-semantic-conventions/0.65b0/"
+  },
+  {
+    "name": "opentelemetry-util-http",
+    "version": "0.65b0",
+    "license": "Apache-2.0",
+    "license_files": [],
+    "source": "https://pypi.org/project/opentelemetry-util-http/0.65b0/"
+  },
+  {
+    "name": "orjson",
+    "version": "3.11.9",
+    "license": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+    "license_files": [
+      "orjson-3.11.9.dist-info/licenses/LICENSE-APACHE",
+      "orjson-3.11.9.dist-info/licenses/LICENSE-MIT",
+      "orjson-3.11.9.dist-info/licenses/LICENSE-MPL-2.0"
+    ],
+    "source": "https://pypi.org/project/orjson/3.11.9/"
+  },
+  {
+    "name": "packaging",
+    "version": "26.4",
+    "license": "Apache-2.0 OR BSD-2-Clause",
+    "license_files": [
+      "packaging-26.4.dist-info/licenses/LICENSE",
+      "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+      "packaging-26.4.dist-info/licenses/LICENSE.BSD"
+    ],
+    "source": "https://pypi.org/project/packaging/26.4/"
+  },
+  {
+    "name": "pathspec",
+    "version": "1.1.1",
+    "license": "Mozilla Public License 2.0 (MPL 2.0)",
+    "license_files": [
+      "pathspec-1.1.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pathspec/1.1.1/"
+  },
+  {
+    "name": "pgvector",
+    "version": "0.4.2",
+    "license": "MIT",
+    "license_files": [
+      "pgvector-0.4.2.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/pgvector/0.4.2/"
+  },
+  {
+    "name": "pillow",
+    "version": "13.0.0",
+    "license": "MIT-CMU",
+    "license_files": [
+      "pillow-13.0.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pillow/13.0.0/"
+  },
+  {
+    "name": "platformdirs",
+    "version": "4.14.10",
+    "license": "MIT",
+    "license_files": [
+      "platformdirs-4.14.10.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/platformdirs/4.14.10/"
+  },
+  {
+    "name": "propcache",
+    "version": "0.5.4",
+    "license": "Apache-2.0",
+    "license_files": [
+      "propcache-0.5.4.dist-info/licenses/LICENSE",
+      "propcache-0.5.4.dist-info/licenses/NOTICE"
+    ],
+    "source": "https://pypi.org/project/propcache/0.5.4/"
+  },
+  {
+    "name": "protobuf",
+    "version": "7.37.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "protobuf-7.37.0.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/protobuf/7.37.0/"
+  },
+  {
+    "name": "psutil",
+    "version": "7.2.2",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "psutil-7.2.2.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/psutil/7.2.2/"
+  },
+  {
+    "name": "psycopg",
+    "version": "3.3.4",
+    "license": "LGPL-3.0-only",
+    "license_files": [
+      "psycopg-3.3.4.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/psycopg/3.3.4/"
+  },
+  {
+    "name": "psycopg2-binary",
+    "version": "2.9.12",
+    "license": "LGPL with exceptions",
+    "license_files": [
+      "psycopg2_binary-2.9.12.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/psycopg2-binary/2.9.12/"
+  },
+  {
+    "name": "psycopg-binary",
+    "version": "3.3.4",
+    "license": "LGPL-3.0-only",
+    "license_files": [
+      "psycopg_binary-3.3.4.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/psycopg-binary/3.3.4/"
+  },
+  {
+    "name": "pyasn1",
+    "version": "0.6.5",
+    "license": "BSD-2-Clause",
+    "license_files": [
+      "pyasn1-0.6.5.dist-info/licenses/LICENSE.rst"
+    ],
+    "source": "https://pypi.org/project/pyasn1/0.6.5/"
+  },
+  {
+    "name": "pycares",
+    "version": "4.11.0",
+    "license": "MIT",
+    "license_files": [
+      "pycares-4.11.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pycares/4.11.0/"
+  },
+  {
+    "name": "pycparser",
+    "version": "3.12",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "pycparser-3.12.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pycparser/3.12/"
+  },
+  {
+    "name": "pycrdt",
+    "version": "0.14.8",
+    "license": "MIT License",
+    "license_files": [
+      "pycrdt-0.14.8.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pycrdt/0.14.8/"
+  },
+  {
+    "name": "pydantic",
+    "version": "2.13.4",
+    "license": "MIT",
+    "license_files": [
+      "pydantic-2.13.4.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pydantic/2.13.4/"
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.46.4",
+    "license": "MIT",
+    "license_files": [
+      "pydantic_core-2.46.4.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pydantic_core/2.46.4/"
+  },
+  {
+    "name": "pydantic-monty",
+    "version": "1.6.0",
+    "license": "MIT",
+    "license_files": [],
+    "source": "https://pypi.org/project/pydantic-monty/1.6.0/"
+  },
+  {
+    "name": "pydantic-monty-client",
+    "version": "1.6.0",
+    "license": "MIT",
+    "license_files": [],
+    "source": "https://pypi.org/project/pydantic-monty-client/1.6.0/"
+  },
+  {
+    "name": "pydantic-monty-runtime",
+    "version": "1.6.0",
+    "license": "MIT",
+    "license_files": [],
+    "source": "https://pypi.org/project/pydantic-monty-runtime/1.6.0/"
+  },
+  {
+    "name": "Pygments",
+    "version": "2.21.0",
+    "license": "BSD-2-Clause",
+    "license_files": [
+      "pygments-2.21.0.dist-info/licenses/AUTHORS",
+      "pygments-2.21.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/Pygments/2.21.0/"
+  },
+  {
+    "name": "PyJWT",
+    "version": "2.13.0",
+    "license": "MIT",
+    "license_files": [
+      "pyjwt-2.13.0.dist-info/licenses/AUTHORS.rst",
+      "pyjwt-2.13.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/PyJWT/2.13.0/"
+  },
+  {
+    "name": "pyotp",
+    "version": "2.9.0",
+    "license": "MIT License",
+    "license_files": [
+      "pyotp-2.9.0.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pyotp/2.9.0/"
+  },
+  {
+    "name": "python-dateutil",
+    "version": "2.9.0.post0",
+    "license": "Dual License",
+    "license_files": [
+      "python_dateutil-2.9.0.post0.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/python-dateutil/2.9.0.post0/"
+  },
+  {
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python_dotenv-1.2.4.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/python-dotenv/1.2.4/"
+  },
+  {
+    "name": "python-engineio",
+    "version": "4.15.3",
+    "license": "MIT",
+    "license_files": [
+      "python_engineio-4.15.3.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/python-engineio/4.15.3/"
+  },
+  {
+    "name": "python-mimeparse",
+    "version": "2.0.0",
+    "license": "MIT",
+    "license_files": [
+      "python_mimeparse-2.0.0.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/python-mimeparse/2.0.0/"
+  },
+  {
+    "name": "python-multipart",
+    "version": "0.0.32",
+    "license": "Apache-2.0",
+    "license_files": [
+      "python_multipart-0.0.32.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/python-multipart/0.0.32/"
+  },
+  {
+    "name": "python-socketio",
+    "version": "5.16.2",
+    "license": "MIT",
+    "license_files": [
+      "python_socketio-5.16.2.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/python-socketio/5.16.2/"
+  },
+  {
+    "name": "pytokens",
+    "version": "0.4.1",
+    "license": "MIT License",
+    "license_files": [
+      "pytokens-0.4.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/pytokens/0.4.1/"
+  },
+  {
+    "name": "pytz",
+    "version": "2026.2",
+    "license": "MIT",
+    "license_files": [
+      "pytz-2026.2.dist-info/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/pytz/2026.2/"
+  },
+  {
+    "name": "PyYAML",
+    "version": "6.0.4",
+    "license": "MIT",
+    "license_files": [
+      "pyyaml-6.0.4.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/PyYAML/6.0.4/"
+  },
+  {
+    "name": "qrcode",
+    "version": "8.2",
+    "license": "BSD",
+    "license_files": [
+      "qrcode-8.2.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/qrcode/8.2/"
+  },
+  {
+    "name": "rank-bm25",
+    "version": "0.2.2",
+    "license": "Apache2.0",
+    "license_files": [
+      "rank_bm25-0.2.2.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/rank-bm25/0.2.2/"
+  },
+  {
+    "name": "redis",
+    "version": "8.2.0",
+    "license": "MIT",
+    "license_files": [
+      "redis-8.2.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/redis/8.2.0/"
+  },
+  {
+    "name": "referencing",
+    "version": "0.37.0",
+    "license": "MIT",
+    "license_files": [
+      "referencing-0.37.0.dist-info/licenses/COPYING"
+    ],
+    "source": "https://pypi.org/project/referencing/0.37.0/"
+  },
+  {
+    "name": "regex",
+    "version": "2026.5.9",
+    "license": "Apache-2.0 AND CNRI-Python",
+    "license_files": [
+      "regex-2026.5.9.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/regex/2026.5.9/"
+  },
+  {
+    "name": "requests",
+    "version": "2.34.2",
+    "license": "Apache-2.0",
+    "license_files": [
+      "requests-2.34.2.dist-info/licenses/LICENSE",
+      "requests-2.34.2.dist-info/licenses/NOTICE"
+    ],
+    "source": "https://pypi.org/project/requests/2.34.2/"
+  },
+  {
+    "name": "requests-toolbelt",
+    "version": "1.0.0",
+    "license": "Apache 2.0",
+    "license_files": [
+      "requests_toolbelt-1.0.0.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/requests-toolbelt/1.0.0/"
+  },
+  {
+    "name": "rich",
+    "version": "13.9.4",
+    "license": "MIT",
+    "license_files": [
+      "rich-13.9.4.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/rich/13.9.4/"
+  },
+  {
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "license": "MIT",
+    "license_files": [
+      "rpds_py-2026.9.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/rpds-py/2026.9.1/"
+  },
+  {
+    "name": "s3transfer",
+    "version": "0.16.1",
+    "license": "Apache License 2.0",
+    "license_files": [
+      "s3transfer-0.16.1.dist-info/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/s3transfer/0.16.1/"
+  },
+  {
+    "name": "shellingham",
+    "version": "1.5.4",
+    "license": "ISC License",
+    "license_files": [
+      "shellingham-1.5.4.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/shellingham/1.5.4/"
+  },
+  {
+    "name": "simple-websocket",
+    "version": "1.1.0",
+    "license": "MIT License",
+    "license_files": [
+      "simple_websocket-1.1.0.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/simple-websocket/1.1.0/"
+  },
+  {
+    "name": "six",
+    "version": "1.17.0",
+    "license": "MIT",
+    "license_files": [
+      "six-1.17.0.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/six/1.17.0/"
+  },
+  {
+    "name": "sniffio",
+    "version": "1.3.1",
+    "license": "MIT OR Apache-2.0",
+    "license_files": [
+      "sniffio-1.3.1.dist-info/LICENSE",
+      "sniffio-1.3.1.dist-info/LICENSE.APACHE2",
+      "sniffio-1.3.1.dist-info/LICENSE.MIT"
+    ],
+    "source": "https://pypi.org/project/sniffio/1.3.1/"
+  },
+  {
+    "name": "socksio",
+    "version": "1.0.0",
+    "license": "UNKNOWN",
+    "license_files": [
+      "socksio-1.0.0.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/socksio/1.0.0/"
+  },
+  {
+    "name": "soupsieve",
+    "version": "4.1.5",
+    "license": "MIT",
+    "license_files": [
+      "soupsieve-4.1.5.dist-info/licenses/LICENSE.md"
+    ],
+    "source": "https://pypi.org/project/soupsieve/4.1.5/"
+  },
+  {
+    "name": "SQLAlchemy",
+    "version": "2.0.50",
+    "license": "MIT",
+    "license_files": [
+      "sqlalchemy-2.0.50.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/SQLAlchemy/2.0.50/"
+  },
+  {
+    "name": "sse-starlette",
+    "version": "3.7.2",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "sse_starlette-3.7.2.dist-info/licenses/AUTHORS",
+      "sse_starlette-3.7.2.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/sse-starlette/3.7.2/"
+  },
+  {
+    "name": "starlette",
+    "version": "1.10.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "starlette-1.10.0.dist-info/licenses/LICENSE.md"
+    ],
+    "source": "https://pypi.org/project/starlette/1.10.0/"
+  },
+  {
+    "name": "starlette-compress",
+    "version": "1.7.1",
+    "license": "0BSD",
+    "license_files": [],
+    "source": "https://pypi.org/project/starlette-compress/1.7.1/"
+  },
+  {
+    "name": "starsessions",
+    "version": "2.2.1",
+    "license": "MIT",
+    "license_files": [
+      "starsessions-2.2.1.dist-info/LICENSE"
+    ],
+    "source": "https://pypi.org/project/starsessions/2.2.1/"
+  },
+  {
+    "name": "tenacity",
+    "version": "9.2.1",
+    "license": "Apache-2.0",
+    "license_files": [
+      "tenacity-9.2.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/tenacity/9.2.1/"
+  },
+  {
+    "name": "tiktoken",
+    "version": "0.13.0",
+    "license": "MIT (wheel license text)",
+    "license_files": [
+      "tiktoken-0.13.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/tiktoken/0.13.0/"
+  },
+  {
+    "name": "tqdm",
+    "version": "4.70.1",
+    "license": "MPL-2.0 AND MIT",
+    "license_files": [
+      "tqdm-4.70.1.dist-info/licenses/LICENCE"
+    ],
+    "source": "https://pypi.org/project/tqdm/4.70.1/"
+  },
+  {
+    "name": "truststore",
+    "version": "0.10.5",
+    "license": "MIT",
+    "license_files": [
+      "truststore-0.10.5.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/truststore/0.10.5/"
+  },
+  {
+    "name": "typer",
+    "version": "0.25.1",
+    "license": "MIT",
+    "license_files": [
+      "typer-0.25.1.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/typer/0.25.1/"
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "license": "PSF-2.0",
+    "license_files": [
+      "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/typing_extensions/4.16.0/"
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "license": "MIT",
+    "license_files": [
+      "typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/typing-inspection/0.4.5/"
+  },
+  {
+    "name": "tzdata",
+    "version": "2026.6",
+    "license": "Apache-2.0",
+    "license_files": [
+      "tzdata-2026.6.dist-info/licenses/LICENSE",
+      "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE"
+    ],
+    "source": "https://pypi.org/project/tzdata/2026.6/"
+  },
+  {
+    "name": "urllib3",
+    "version": "2.8.0",
+    "license": "MIT",
+    "license_files": [
+      "urllib3-2.8.0.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/urllib3/2.8.0/"
+  },
+  {
+    "name": "uuid_utils",
+    "version": "0.20.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "uuid_utils-0.20.0.dist-info/licenses/LICENSE.md"
+    ],
+    "source": "https://pypi.org/project/uuid_utils/0.20.0/"
+  },
+  {
+    "name": "uvicorn",
+    "version": "0.54.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "uvicorn-0.54.0.dist-info/licenses/LICENSE.md"
+    ],
+    "source": "https://pypi.org/project/uvicorn/0.54.0/"
+  },
+  {
+    "name": "uvloop",
+    "version": "0.24.0",
+    "license": "MIT License",
+    "license_files": [
+      "uvloop-0.24.0.dist-info/licenses/LICENSE-APACHE",
+      "uvloop-0.24.0.dist-info/licenses/LICENSE-MIT"
+    ],
+    "source": "https://pypi.org/project/uvloop/0.24.0/"
+  },
+  {
+    "name": "validators",
+    "version": "0.35.0",
+    "license": "MIT",
+    "license_files": [
+      "validators-0.35.0.dist-info/licenses/LICENSE.txt"
+    ],
+    "source": "https://pypi.org/project/validators/0.35.0/"
+  },
+  {
+    "name": "watchfiles",
+    "version": "1.3.0",
+    "license": "MIT",
+    "license_files": [
+      "watchfiles-1.3.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/watchfiles/1.3.0/"
+  },
+  {
+    "name": "wcwidth",
+    "version": "0.9.6",
+    "license": "MIT License",
+    "license_files": [
+      "wcwidth-0.9.6.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/wcwidth/0.9.6/"
+  },
+  {
+    "name": "websockets",
+    "version": "17.4",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "websockets-17.4.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/websockets/17.4/"
+  },
+  {
+    "name": "wrapt",
+    "version": "2.5.2",
+    "license": "BSD-2-Clause",
+    "license_files": [
+      "wrapt-2.5.2.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/wrapt/2.5.2/"
+  },
+  {
+    "name": "wsproto",
+    "version": "1.3.2",
+    "license": "MIT",
+    "license_files": [
+      "wsproto-1.3.2.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/wsproto/1.3.2/"
+  },
+  {
+    "name": "xxhash",
+    "version": "4.1.0",
+    "license": "BSD-2-Clause",
+    "license_files": [
+      "xxhash-4.1.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/xxhash/4.1.0/"
+  },
+  {
+    "name": "yarl",
+    "version": "1.25.1",
+    "license": "Apache-2.0",
+    "license_files": [
+      "yarl-1.25.1.dist-info/licenses/LICENSE",
+      "yarl-1.25.1.dist-info/licenses/NOTICE"
+    ],
+    "source": "https://pypi.org/project/yarl/1.25.1/"
+  },
+  {
+    "name": "youtube-transcript-api",
+    "version": "1.2.4",
+    "license": "MIT",
+    "license_files": [
+      "youtube_transcript_api-1.2.4.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/youtube-transcript-api/1.2.4/"
+  },
+  {
+    "name": "zstandard",
+    "version": "0.26.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "zstandard-0.26.0.dist-info/licenses/LICENSE"
+    ],
+    "source": "https://pypi.org/project/zstandard/0.26.0/"
+  }
+]

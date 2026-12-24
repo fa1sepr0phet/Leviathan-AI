@@ -1,0 +1,16 @@
+{
+  "name": "turbo",
+  "model": "q4",
+  "backend": "cuda",
+  "context": 2048,
+  "cores": [
+    8,
+    9
+  ],
+  "batch": 128,
+  "microbatch": 64,
+  "kv": "f32",
+  "flash": "on",
+  "expected_MiB": 5137,
+  "qualified": true
+}

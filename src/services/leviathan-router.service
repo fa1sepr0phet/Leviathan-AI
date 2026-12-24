@@ -1,0 +1,17 @@
+[Unit]
+Description=LEVIATHAN authenticated profile router
+After=leviathan-api.service
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=notify
+ExecStart=@ROOT@/runtime/webui-0.14.0/bin/python -EsB @ROOT@/bin/router.py
+UMask=0077
+Restart=on-failure
+RestartSec=6
+TimeoutStartSec=30
+TimeoutStopSec=2280
+NoNewPrivileges=yes
+LimitNOFILE=512
+MemoryMax=384M

@@ -1,0 +1,59 @@
+#!/usr/bin/python3 -B
+"""Operator-only local task control and source history recovery."""
+import argparse,json,os,sqlite3,tarfile,tempfile,time,uuid,sys,shutil,hashlib
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import consent,delivery,trusted_task as t
+p=argparse.ArgumentParser(description=__doc__);cmd=p.add_subparsers(dest='op',required=True)
+for op in ('status','disable'):cmd.add_parser(op)
+s=cmd.add_parser('enable');s.add_argument('--minutes',type=int,default=120)
+for op in ('cancel','revoke','resume'):
+    s=cmd.add_parser(op);s.add_argument('chat',type=uuid.UUID)
+for op in ('history','recover'):
+    s=cmd.add_parser(op);s.add_argument('chat',type=uuid.UUID);s.add_argument('project')
+    if op=='recover':s.add_argument('revision');s.add_argument('path');s.add_argument('output',type=Path)
+args=p.parse_args();os.umask(0o077)
+if args.op in ('enable','disable'):
+    with delivery.ui_db() as ui:owners=ui.execute("select id from user where role='admin'").fetchall()
+    if len(owners)!=1:p.error('A single authenticated administrator is required.')
+    minutes=getattr(args,'minutes',t.config().get('minutes',120))
+    if not 1<=minutes<=480:p.error('The task budget must be between 1 and 480 minutes.')
+    with tempfile.NamedTemporaryFile('w',dir=t.CONFIG.parent,delete=False) as f:
+        json.dump(dict(enabled=args.op=='enable',owner=owners[0][0],minutes=minutes),f);f.flush();os.fsync(f.fileno())
+    os.replace(f.name,t.CONFIG)
+    if args.op=='disable':
+        with consent.db() as c:t.schema(c);c.execute("update owner_tasks set status='revoked' where status='active'")
+elif args.op=='status':
+    cfg=t.config();print('Enabled',cfg['enabled'],'budget',cfg.get('minutes'),'minutes')
+    with consent.db() as c:
+        t.schema(c)
+        for r in c.execute('select chat,project,status,deadline from owner_tasks'):
+            print(r[0],r[1],('budget_exhausted' if r[2]=='active' and time.time()>=r[3] else r[2]))
+elif args.op in ('history','recover'):
+    if not consent.PROJECT.fullmatch(args.project):p.error('Invalid project')
+    with delivery.ui_db() as ui:
+        row=ui.execute('select user_id from chat where id=?',(str(args.chat),)).fetchone()
+    if not row:p.error('Unknown saved chat')
+    key=hashlib.sha256(('/'.join([row[0],str(args.chat),args.project])).encode()).hexdigest()
+    history=delivery.CHECKOUTS/(key+'.history')
+    if args.op=='history':
+        for f in sorted(history.glob('*.tar')):print(f.stem,f.stat().st_size)
+    else:
+        import re
+        if not re.fullmatch('[0-9a-f]{64}',args.revision):p.error('Invalid revision')
+        delivery.relative(args.path)
+        with tarfile.open(history/(args.revision+'.tar')) as tar:
+            matches=[m for m in tar if m.name.removeprefix('./')==args.path]
+            if len(matches)!=1 or not matches[0].isreg():p.error('Select a regular file in this revision')
+            with args.output.open('xb') as out:shutil.copyfileobj(tar.extractfile(matches[0]),out)
+else:
+    cfg=t.config()
+    with consent.db() as c:
+        t.schema(c);c.execute('begin immediate')
+        row=c.execute('select * from owner_tasks where chat=?',(str(args.chat),)).fetchone()
+        if not row:p.error('Unknown assignment')
+        if args.op=='resume':
+            try:t.resume(c,row)
+            except t.ToolError as exc:p.error(str(exc))
+        else:
+            c.execute("update owner_tasks set status=? where chat=? and status='active'",('revoked' if args.op=='revoke' else 'cancelled',row['chat']))

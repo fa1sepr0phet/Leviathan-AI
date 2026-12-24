@@ -1,0 +1,12 @@
+[Unit]
+Description=Offline PDF and document text extraction
+[Service]
+ExecStartPre=@ROOT@/phase10/bin/integrity.py --startup
+ExecStart=@ROOT@/phase10/bin/isolate.py documents
+UMask=0077
+LimitFSIZE=16M
+MemoryMax=256M
+TasksMax=16
+StandardOutput=null
+StandardError=null
+Restart=on-failure

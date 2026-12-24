@@ -1,0 +1,20 @@
+[Unit]
+Wants=leviathan-router.service
+After=leviathan-router.service
+Wants=leviathan-research.service leviathan-workspace.service leviathan-documents.service leviathan-embedding.service leviathan-vector.service
+After=leviathan-research.service leviathan-workspace.service leviathan-documents.service leviathan-embedding.service leviathan-vector.service
+Description=LEVIATHAN local web
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -B @ROOT@/bin/serve.py web
+UMask=0077
+Restart=on-failure
+RestartSec=6s
+RestartPreventExitStatus=75
+KillMode=mixed
+TimeoutStopSec=30
+StandardOutput=journal
+StandardError=journal

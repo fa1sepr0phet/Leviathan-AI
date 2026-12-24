@@ -1,0 +1,32 @@
+{
+  "node": {
+    "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.xz",
+    "filename": "node-v24.24.0-linux-x64.tar.xz",
+    "sha256": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17"
+  },
+  "rea": {
+    "url": "https://registry.npmjs.org/rea-agents/-/rea-agents-7.1.0.tgz",
+    "filename": "rea-agents-7.1.0.tgz",
+    "sha256": "a5df17c007fd6a85072a368c9b944f57699185909cdeee690d0ba274cbebf439"
+  },
+  "ghidra": {
+    "url": "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip",
+    "filename": "ghidra_12.2_PUBLIC_20261016.zip",
+    "sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67"
+  },
+  "jadx": {
+    "url": "https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip",
+    "filename": "jadx-1.5.7.zip",
+    "sha256": "1755e4242ade71a077438723689f404079592ec7764a3a0572f98fef94ebcbf3"
+  },
+  "jadx-mcp": {
+    "url": "https://github.com/1013503897/jadx-headless-mcp/releases/download/v0.8.0/jadx-headless-mcp-0.8.0-all.jar",
+    "filename": "jadx-headless-mcp-0.8.0-all.jar",
+    "sha256": "4b9a01c23845c123c217840182d2b5f2c26a7ca20dec3d08810b310fc80a2372"
+  },
+  "apktool": {
+    "url": "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar",
+    "filename": "apktool_3.0.3.jar",
+    "sha256": "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423"
+  }
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Operator-approved isolated workspace jobs
+Wants=leviathan-consent.service
+After=leviathan-consent.service
+[Service]
+ExecStartPre=@ROOT@/phase10/bin/integrity.py --startup
+ExecStart=/usr/bin/python3 -B @ROOT@/phase10/bin/workspace-api.py
+UMask=0077
+StandardOutput=null
+StandardError=journal
+MemoryMax=160M
+Restart=on-failure

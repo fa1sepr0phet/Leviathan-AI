@@ -1,0 +1,7 @@
+{
+  "open_webui/routers/openai.py": "6c5dc0bcbd911a3d898751e3f5f8297a6961be78451cfe91bdfdd0dde86eec3e",
+  "open_webui/utils/middleware.py": "fc16257360ff5216836c3bfe804f03316a6fa84a54730305a2776ddc1d9be1c1",
+  "open_webui/frontend/index.html": "3f7432f0d0fc04a50d006921735d0fb32f225c46798be58bd5f4c93cf61b6c4b",
+  "open_webui/main.py": "5154780c835fab27e0e1ad9f1ee78fd661246dda73d5778d3e190e7f590728c0",
+  "open_webui/retrieval/web/external.py": "a1e7ff4fc43bcdf3b1cc7e068a9f4aa6c64b15db3d289afe652f000f002b6eb6"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "precision",
+  "model": "q8",
+  "backend": "cuda",
+  "context": 2048,
+  "cores": [
+    8,
+    9
+  ],
+  "batch": 128,
+  "microbatch": 64,
+  "kv": "f32",
+  "flash": "on",
+  "expected_MiB": 9042,
+  "qualified": true
+}

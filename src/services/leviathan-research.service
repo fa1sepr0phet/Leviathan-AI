@@ -1,0 +1,13 @@
+[Unit]
+Description=Bounded public HTTPS research relay
+After=leviathan-searx.service leviathan-consent.service leviathan-render.service
+Wants=leviathan-searx.service leviathan-consent.service leviathan-render.service
+[Service]
+ExecStartPre=@ROOT@/phase10/bin/integrity.py --startup
+ExecStart=@ROOT@/phase10/bin/isolate.py research
+MemoryMax=240M
+TasksMax=24
+UMask=0077
+StandardOutput=null
+StandardError=journal
+Restart=on-failure

@@ -1,0 +1,14 @@
+[Unit]
+Description=Private SearXNG with allowlisted upstream engines
+Requires=leviathan-search-egress.service
+After=leviathan-search-egress.service
+
+[Service]
+ExecStartPre=@ROOT@/phase10/bin/integrity.py --startup
+ExecStartPre=@ROOT@/phase10/bin/isolate.py clear-stale-listener searx
+ExecStart=/usr/bin/podman run --name leviathan-searxng --rm --pull=never --network=none --cap-drop=all --security-opt=no-new-privileges --read-only --memory=640m --pids-limit=96 --log-driver=none --env SEARXNG_SETTINGS_PATH=/etc/searxng/settings.yml --volume=@ROOT@/phase10/settings/settings.yml:/etc/searxng/settings.yml:ro --volume=@ROOT@/phase10/ipc/egress:/egress:ro --volume=@ROOT@/phase10/ipc/engine:/engine:rw --volume=@ROOT@/phase10/bin/proxy-link.py:/proxy-link.py:ro --volume=@ROOT@/phase10/bin/searx-start:/start:ro --entrypoint=/bin/sh docker.io/searxng/searxng@sha256:3ef88db494711025b27edfc1139f172ac0963b9672d4bd207420d929594146a8 /start
+ExecStop=/usr/bin/podman stop -t 4 leviathan-searxng
+Restart=on-failure
+RestartSec=4
+StandardOutput=null
+StandardError=null

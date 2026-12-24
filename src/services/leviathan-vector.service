@@ -1,0 +1,9 @@
+[Unit]
+Description=Local pgvector over private Unix socket
+[Service]
+ExecStartPre=@ROOT@/phase10/bin/integrity.py --startup
+ExecStart=@ROOT@/phase10/bin/isolate.py pg
+UMask=0077
+MemoryMax=640M
+TasksMax=64
+Restart=on-failure

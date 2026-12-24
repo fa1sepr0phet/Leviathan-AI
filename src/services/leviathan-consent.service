@@ -1,0 +1,9 @@
+[Unit]
+Description=Local operator approval for bounded tool requests
+[Service]
+ExecStartPre=@ROOT@/phase10/bin/integrity.py --startup
+ExecStart=/usr/bin/python3 -B @ROOT@/phase10/bin/consent.py
+UMask=0077
+StandardOutput=null
+StandardError=journal
+Restart=on-failure

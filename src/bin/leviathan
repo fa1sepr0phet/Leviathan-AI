@@ -1,0 +1,115 @@
+#!/usr/bin/python3 -B
+import fcntl,http.client,sys,time,socket,urllib.error
+from platformlib import *
+from gpu import Device
+class Control(http.client.HTTPConnection):
+    def connect(self):
+        self.sock=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
+        self.sock.settimeout(self.timeout)
+        self.sock.connect(str(CONTROL_SOCKET))
+
+def control(path, model=None):
+    conn=Control('localhost', timeout=800)
+    try:
+        conn.request('GET' if model is None else 'POST', path,
+                     body=None if model is None else json.dumps({'model':model}),
+                     headers={'Authorization':'Bearer '+key(), 'Content-Type':'application/json'})
+        response=conn.getresponse()
+        data=json.load(response)
+        if response.status!=200:raise RuntimeError(data['error']['message'])
+        return data
+    finally:conn.close()
+
+def ctl(*args,check=True):
+    return subprocess.run(['systemctl','--user',*args],check=check,timeout=2400)
+def active(which):
+    return subprocess.run(['systemctl','--user','is-active','--quiet','leviathan-'+which+'.service']).returncode==0
+def ready(which,seconds=150):
+    end=time.monotonic()+seconds
+    while time.monotonic()<end:
+        try:
+            if which=='router' and api('/health',timeout=1).get('status')=='ok':return
+            if which=='web':
+                with urllib.request.build_opener(urllib.request.ProxyHandler({})).open('http://127.0.0.1:3000/health',timeout=1) as res:
+                    if json.load(res)['status']:return
+        except (OSError,ValueError,KeyError,IndexError):pass
+        if not active(which):raise RuntimeError(which+' stopped; run leviathan logs or leviathan doctor')
+        time.sleep(.4)
+    raise RuntimeError(which+' readiness timeout; run leviathan logs')
+def start(switch=None):
+    if not active('router'):ctl('start','leviathan-router.service')
+    ready('router')
+    control('/ensure' if switch is None else '/switch', switch or boot_default())
+    ctl('start','leviathan-web.service')
+    ready('web')
+def stop():
+    ctl('stop','leviathan-web.service','leviathan-router.service')
+    ctl('stop','leviathan-api.service')
+    TARGET.unlink(missing_ok=True)
+def main():
+    cmd,*args=sys.argv[1:] or ['status']
+    if cmd=='models':
+        models=inventory()
+        for name in PROFILE_NAMES:
+            cfg=models.get(name)
+            print(('*' if name==boot_default() else ' '),name,
+                  'qualified' if cfg else 'unavailable',cfg['context'] if cfg else '-', 'ctx',
+                  cfg['cores'] if cfg else '-')
+    elif cmd=='status':
+        print('Router',active('router'),' Backend',active('api'),' WebUI',active('web'),' Boot default',boot_default())
+        if active('router'):print(json.dumps(control('/status'),indent=2))
+    elif cmd=='logs':
+        os.execvp('journalctl',['journalctl','--user','-u','leviathan-api','-u','leviathan-router','-u','leviathan-web','--no-pager','-n','70'])
+    elif cmd=='monitor':
+        dev=Device()
+        while True:
+            s=dev.sample();print(f'GPU {s["util_pct"]}%  {s["temperature_C"]} C  {s["power_mW"]/1000:.1f} W  {s["free_B"]/2**20:.0f} MiB free',flush=True)
+            if not sys.stdout.isatty():return
+            time.sleep(1)
+    elif cmd=='doctor':
+        cfg=qualified(boot_default())
+        if active('router'):
+            resident=control('/status')['active']
+            if resident:cfg=qualified(resident)
+        weights=read(P/'config/models.json')
+        for m in weights:
+            if digest(m['path'])!=m['sha256']:raise ValueError('Model digest failed: '+m['path'])
+        for b in {c['backend'] for c in inventory().values()}:
+            d=R/('llama-fc35562-'+b)
+            for f,h in read(d/'sha256.json').items():
+                if digest(d/f)!=h:raise ValueError('Runtime digest failed: '+f)
+        if cfg['backend']=='cpu':
+            print('CPU profile verified. WebUI http://127.0.0.1:3000');return
+        dev=Device();dev.stock();s=dev.sample()
+        print(f'Verified {len(weights)} production model hashes, both runtime inventories and stock GPU limits.')
+        reserve=cfg.get('vram_reserve',1536)
+        required=reserve if active('api') else reserve+cfg['expected_MiB']
+        if cfg['backend']=='cuda' and s['free_B']/2**20<required:
+            raise ValueError(f'Insufficient VRAM: need {required} MiB free; close competing GPU workloads.')
+        print('Device free MiB',round(s['free_B']/2**20),' UI http://127.0.0.1:3000')
+    elif cmd in ('start','desktop','stop','restart','switch'):
+        with (STATE/'management.lock').open('a') as f:
+            until=time.monotonic()+180
+            while True:
+                try:
+                    fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    if time.monotonic()>=until:raise RuntimeError('Timed out waiting for another administrative command')
+                    time.sleep(.2)
+            if cmd=='stop':stop();return
+            if cmd=='switch':
+                if len(args)!=1:raise ValueError('Usage: leviathan switch PROFILE')
+                qualified(args[0]);start(switch=args[0])
+            else:
+                if cmd=='restart':stop()
+                start()
+        if cmd=='desktop':subprocess.run(["gio","open","http://127.0.0.1:3000"],check=True)
+    else:raise ValueError('Commands: start stop restart status models switch PROFILE monitor logs doctor')
+if __name__=='__main__':
+    try:main()
+    except KeyboardInterrupt:pass
+    except Exception as exc:
+        print('LEVIATHAN:',str(exc),file=sys.stderr)
+        if 'desktop' in sys.argv:subprocess.run(['notify-send','LEVIATHAN startup failed',str(exc)])
+        sys.exit(1)

@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+/usr/sbin/python3 /proxy-link.py >/dev/null 2>&1 &
+exec /usr/local/searxng/.venv/bin/granian --interface wsgi --workers 1 --uds /engine/search.sock --uds-permissions 0o600 searx.webapp:app

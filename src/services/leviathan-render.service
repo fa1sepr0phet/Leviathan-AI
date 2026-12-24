@@ -1,0 +1,15 @@
+[Unit]
+Description=Ephemeral offline JavaScript page rendering
+[Service]
+ExecStartPre=@ROOT@/phase10/bin/integrity.py --startup
+ExecStart=/usr/bin/python3 -B @ROOT@/phase10/bin/render-service.py
+UMask=0077
+MemoryMax=1G
+MemorySwapMax=0
+TasksMax=320
+CPUAffinity=0 1 2 3
+CPUQuota=180%
+LimitFSIZE=32M
+StandardOutput=null
+StandardError=null
+Restart=on-failure

@@ -1,0 +1,25 @@
+use_default_settings:
+  engines:
+    keep_only: [duckduckgo, bing, brave, google, wikipedia]
+general:
+  debug: false
+  enable_metrics: false
+server:
+  secret_key: "@FRESH@"
+  limiter: false
+  image_proxy: false
+search:
+  formats: [json, html]
+  autocomplete: ''
+  ban_time_on_fail: 2
+outgoing:
+  request_timeout: 5
+  max_request_timeout: 8
+  verify: true
+  proxies:
+    all://: http://127.0.0.1:8870
+engines:
+  - name: brave
+    disabled: false
+  - name: bing
+    disabled: false

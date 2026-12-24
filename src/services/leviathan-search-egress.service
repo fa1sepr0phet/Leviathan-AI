@@ -1,0 +1,9 @@
+[Unit]
+Description=SearXNG fixed-destination HTTPS tunnels
+[Service]
+ExecStartPre=@ROOT@/phase10/bin/integrity.py --startup
+ExecStart=@ROOT@/phase10/bin/isolate.py egress
+UMask=0077
+MemoryMax=96M
+TasksMax=24
+Restart=on-failure
