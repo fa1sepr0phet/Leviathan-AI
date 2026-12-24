@@ -9,3 +9,10 @@
 - [ ] Approve the exact commit and transfer method before pushing the alpha tag or publishing.
 
 An alpha tester can clone an approved local bundle, run the four README commands, sign in using the fresh local owner account, and run the synthetic fee example. Return only sanitized reproducible observations. Keep production histories, user data and logs on their originating machine.
+
+Verify the packaged commit in a fresh clone of the candidate bundle. From that clone, run the following before transferring the bundle or source archive. The checker compares the root-relative tar contents with the Git tree, checks the attribution manifest, and verifies the original license and notice digests. It also catches files omitted by Git archive export rules.
+
+```sh
+git archive --format=tar -o ../leviathan-source.tar HEAD
+python3 -IB tests/check_release_attribution.py ../leviathan-source.tar
+```

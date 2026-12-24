@@ -1,11 +1,11 @@
 # Third-party notices
 
-Apache-2.0 applies to original Leviathan code under the operator's approved license. Each upstream component retains its own terms. Installation retrieves dependencies directly from their publishers or the signed Ubuntu archive. This repository contains no model weights, vendor executables, private adapters trained on user data, GPU firmware or driver modifications.
+The [Apache-2.0 license](LICENSE) covers original Leviathan AI code, installation scripts, service orchestration and documentation. Third-party material retains its own licenses, copyright notices and disclaimers, including when it appears as context in a Leviathan patch. Installation retrieves dependencies directly from their publishers or the signed Ubuntu archive. This repository contains no model weights, vendor executables, private adapters trained on user data, GPU firmware or driver modifications.
 
 | Component | Version or pin | Applicable terms and distribution |
 |---|---|---|
 | llama.cpp | fc35562ba46fbbf8e30cac85edbb39642c37d248 | MIT with separate vendored notices. Compile locally from the pinned source archive. |
-| Open WebUI | 0.14.0 | Install the upstream wheel. Local integrations are a version-specific patch plus separate adapters. The Open WebUI name, logos, About page and retained notices remain visible. Open WebUI's multi-license notice distinguishes earlier BSD-3-Clause material. The patch includes upstream context governed by its upstream terms. |
+| Open WebUI | 0.14.0 | The installer obtains the upstream wheel. The source release ships a [local patch](patches/open-webui-0.14.0.patch) containing upstream material. Its applicable [license](notices/Open-WebUI-LICENSE), [license history](notices/Open-WebUI-LICENSE_HISTORY) and [multi-license notice](notices/Open-WebUI-LICENSE_NOTICE) accompany the patch. |
 | SearXNG | docker.io/searxng/searxng@sha256:3ef88db494711025b27edfc1139f172ac0963b9672d4bd207420d929594146a8 | AGPL-3.0-or-later for SearXNG. The container also includes other packages under their own licenses. Pull the digest directly. Review source-offer obligations before mirroring a container or providing a modified network service. |
 | REA | rea-agents 7.1.0 | MIT for REA-authored material. Upstream npm archive includes its third-party notices, dependency shrinkwrap and licenses. Only its bounded analysis adapter is exposed. |
 | Ghidra | 12.2 PUBLIC, 20261016 | Apache-2.0 for Ghidra, separately identified bundled libraries and notices. Download the upstream release. |
@@ -20,7 +20,19 @@ Apache-2.0 applies to original Leviathan code under the operator's approved lice
 | NVIDIA | Operator-provided driver and optional CUDA toolkit | NVIDIA's applicable license agreements. No binaries, patches, overclocking settings or kernel modules distributed. |
 | Ubuntu utilities | Ubuntu 26.04 repositories | Component-specific licenses, including Bubblewrap (LGPL-2.0-or-later), Podman (Apache-2.0), GCC (GPL with applicable runtime exceptions), OpenJDK (GPL-2.0 with Classpath exception) and Poppler (GPL). Exact package versions and copyright records are provided by dpkg on the target. |
 
-Open WebUI's license includes branding conditions and exceptions. The alpha retains the upstream branding for every deployment. Branding changes, enterprise use outside the applicable license, binary mirroring or different distribution arrangements need a fresh review. The package-supplied notices are in notices/. [Open WebUI v0.14.0 license](https://github.com/open-webui/open-webui/blob/v0.14.0/LICENSE) · [Open WebUI licensing guidance](https://docs.openwebui.com/license/)
+### Open WebUI patch attribution
+
+Open WebUI v0.14.0 attributes the earliest material to Timothy Jaeryang Baek and the current license names Open WebUI Inc. The upstream multi-license notice assigns terms by contribution history:
+
+- **MIT** for contributions before `a76068d69cd59568b920dfab85dc573dbbb8f131`.
+- **BSD-3-Clause** from that commit through `60d84a3aae9802339705826e9095e272e3c83623` inclusive.
+- **Open WebUI License** for material contributed or modified after that boundary.
+
+The installer preserves the Open WebUI name, logos, About screen and upstream notices across its component selections. Leviathan names identify its own assistants and workspace functions. Leviathan claims no endorsement from Open WebUI or its contributors. Anyone changing upstream branding should consult the conditions and exceptions in the pinned license. [Upstream license](https://github.com/open-webui/open-webui/blob/f8e9e6cef585b4bb83029d717ac4bef47ddb2a28/LICENSE) · [Upstream history](https://github.com/open-webui/open-webui/blob/f8e9e6cef585b4bb83029d717ac4bef47ddb2a28/LICENSE_HISTORY) · [Upstream multi-license notice](https://github.com/open-webui/open-webui/blob/f8e9e6cef585b4bb83029d717ac4bef47ddb2a28/LICENSE_NOTICE)
+
+### Scope of redistribution
+
+This source bundle excludes LLM weights, Firefox binaries, SearXNG container images, proprietary NVIDIA components, preinstalled virtual machines and offline third-party dependency caches. Distributing any of these in a future package requires a separate review of the exact artifacts, bundled dependencies, notices and applicable source-availability obligations.
 
 Review component provenance at the pinned sources. [llama.cpp](https://github.com/ggml-org/llama.cpp/tree/fc35562ba46fbbf8e30cac85edbb39642c37d248) · [REA 7.1.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.1.0) · [Ghidra](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build) · [pgvector](https://github.com/pgvector/pgvector/blob/v0.8.1/LICENSE) · [Qwen2.5 model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) · [MiniLM model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
 

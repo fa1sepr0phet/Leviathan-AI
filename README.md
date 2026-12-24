@@ -1,4 +1,4 @@
-# Leviathan AI v0.1.0-alpha
+# Leviathan AI v0.1.1-alpha release candidate
 
 Leviathan runs a private, single-owner AI workstation on Ubuntu. A browser connects to Open WebUI on `http://127.0.0.1:3000`. An authenticated router selects a local llama.cpp profile. The workspace service gives the assistant a disposable checkout in which to edit, compile, run tests and deliver files. The operator keeps the original repository.
 
@@ -6,13 +6,18 @@ Leviathan runs a private, single-owner AI workstation on Ubuntu. A browser conne
 
 ## Install
 
+Original Leviathan code is licensed under Apache-2.0.
+The included Open WebUI patch contains upstream code covered by Open WebUI's applicable licenses.
+Separately installed software and model weights retain their respective licenses.
+[Apache-2.0](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Open WebUI license](notices/Open-WebUI-LICENSE) · [License history](notices/Open-WebUI-LICENSE_HISTORY) · [Multi-license notice](notices/Open-WebUI-LICENSE_NOTICE)
+
 Use a fresh non-root Ubuntu 26.04 amd64 account with a working systemd user manager. The basic installation uses the CPU and acquires one 398 MB Qwen2.5 model. That model exercises the platform and is a modest conversational model. Select the larger coding model explicitly to evaluate software engineering on suitable hardware.
 
-From a reviewed clone containing the release tag:
+From a clone of the reviewed release bundle, compare the output of `git rev-parse HEAD` with the approved commit before running the installer:
 
 ```sh
 cd Leviathan-AI
-git switch --detach v0.1.0-alpha
+git rev-parse HEAD
 python3 -IB lib/payload.py --check
 ./install-dependencies
 ./configure
@@ -22,7 +27,7 @@ python3 -IB lib/payload.py --check
 
 `configure` prompts for the local sign-in email. For an unattended configuration supply `--email owner@example.test`. Open the loopback URL, use that email, and retrieve the generated password privately from `~/leviathan-ai/config/owner-initial-password`. Change it in WebUI after sign-in. Each installation has its own owner, router credential and signing key. The installer does not import operator conversations or other private data.
 
-For an offline source transfer, clone the reviewed bundle with `git clone --branch v0.1.0-alpha /path/to/Leviathan-AI-v0.1.0-alpha.bundle Leviathan-AI`. First installation still needs the selected upstream dependencies. A registered local model avoids downloading its weights. [Install and configure](docs/installation.md) · [Start, stop and troubleshoot](docs/operations.md) · [Back up and restore](docs/recovery.md)
+For an offline source transfer, clone the reviewed bundle with `git clone /path/to/Leviathan-AI-v0.1.1-alpha.bundle Leviathan-AI`. First installation still needs the selected upstream dependencies. A registered local model avoids downloading its weights. [Install and configure](docs/installation.md) · [Start, stop and troubleshoot](docs/operations.md) · [Back up and restore](docs/recovery.md)
 
 ## Components
 

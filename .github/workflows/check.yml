@@ -20,3 +20,7 @@ jobs:
       - run: python3 -B -m unittest discover -s examples/fee -v
       - run: python3 -B lib/scan.py
       - run: sha256sum --quiet --check manifests/release.sha256
+      - name: Check attribution in the distributable Git archive
+        run: |
+          git archive --format=tar -o "$RUNNER_TEMP/leviathan-source.tar" HEAD
+          python3 -IB tests/check_release_attribution.py "$RUNNER_TEMP/leviathan-source.tar"

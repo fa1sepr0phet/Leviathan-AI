@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.1-alpha candidate
+
+Clarify the Apache-2.0 scope and the three Open WebUI licensing periods. Verify attribution in the packaged source before distribution.
+
 ## v0.1.0-alpha
 
 First source distribution prepared for independent installation on Ubuntu 26.04 amd64. Based on security candidate `f585178b54a2843d3738de239a8c89a63394c067`.
